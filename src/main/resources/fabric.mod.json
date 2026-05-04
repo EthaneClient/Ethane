@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "dv4d-client",
+	"version": "${version}",
+	"name": "D4vd Client",
+	"description": "no",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/dv4dclient/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.dv4dclient.Dv4dClient"
+		]
+	},
+	"mixins": [
+		"dv4dclient.json"
+	],
+    "accessWidener": "dv4dclient.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "~1.21.10",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}

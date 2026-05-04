@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "package": "dev.dv4dclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "entity.PlayerEntityMixin",
+    "keyboard.KeyboardMixin",
+    "misc.PlayerInventoryMixin",
+    "misc.YggdrasilUserApiServiceMixin",
+    "network.ClientConnectionMixin",
+    "entity.EntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "MinecraftClientMixin",
+    "MinecraftClientMixin",
+    "chat.ChatInputSuggestorMixin",
+    "keyboard.KeyBindingAccessor",
+    "misc.CameraMixin",
+    "misc.NarratorManagerMixin",
+    "misc.PlayerListEntryMixin",
+    "network.ClientPlayerEntityMixin",
+    "network.ClientPlayNetworkHandlerMixin",
+    "render.BipedEntityModelMixin",
+    "render.BipedEntityRendererMixin",
+    "render.BipedEntityRenderStateMixin",
+    "render.GameRendererMixin",
+    "render.HeldItemFeatureRendererMixin",
+    "render.HeldItemRendererMixin",
+    "render.InGameHudMixin",
+    "render.LivingEntityRendererMixin"
+  ]
+}
