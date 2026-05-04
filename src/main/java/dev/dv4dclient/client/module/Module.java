@@ -16,6 +16,8 @@ import lombok.Setter;
 
 import java.util.*;
 
+
+
 @Getter
 public abstract class Module implements IBindable, IEventSubscriber, IMinecraft, IPropertyProvider {
     private final String name;
