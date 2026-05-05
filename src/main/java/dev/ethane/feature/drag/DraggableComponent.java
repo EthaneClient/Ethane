@@ -22,6 +22,7 @@ public abstract class DraggableComponent {
    private float renderX;
    private float renderY;
    private boolean dragging;
+   private boolean mouseDownLast;
    private float dragOffsetX;
    private float dragOffsetY;
    private final List<Float> verticalSnaps = new ArrayList<>();
@@ -90,116 +91,126 @@ public abstract class DraggableComponent {
    }
 
    private void handleDragging(int mouseX, int mouseY) {
+      class_310 mc = class_310.method_1551();
+      boolean mouseDown = GLFW.glfwGetMouseButton(mc.method_22683().method_4490(), 0) == 1;
+
+      // Start dragging only when a screen is open (cursor visible) to avoid interfering with gameplay clicks.
+      if (!this.dragging && !this.mouseDownLast && mouseDown && mc.field_1755 != null && this.isHovered(mouseX, mouseY)) {
+         this.dragging = true;
+         this.dragOffsetX = mouseX - this.x;
+         this.dragOffsetY = mouseY - this.y;
+      }
+
       if (this.dragging) {
-         if (GLFW.glfwGetMouseButton(class_310.method_1551().method_22683().method_4490(), 0) == 0) {
+         if (!mouseDown) {
             this.dragging = false;
             this.verticalSnaps.clear();
             this.horizontalSnaps.clear();
-            return;
-         }
-
-         float rawX = mouseX - this.dragOffsetX;
-         float rawY = mouseY - this.dragOffsetY;
-         float threshold = 4.0F;
-         class_310 mc = class_310.method_1551();
-         float screenWidth = mc.method_22683().method_4486();
-         float screenHeight = mc.method_22683().method_4502();
-         this.verticalSnaps.clear();
-         this.horizontalSnaps.clear();
-         float snappedX = rawX;
-         float snappedY = rawY;
-         float centerX = rawX + this.width / 2.0F;
-         if (Math.abs(centerX - screenWidth / 2.0F) < 4.0F) {
-            snappedX = screenWidth / 2.0F - this.width / 2.0F;
-            this.verticalSnaps.add(screenWidth / 2.0F);
-         }
-
-         float centerY = rawY + this.height / 2.0F;
-         if (Math.abs(centerY - screenHeight / 2.0F) < 4.0F) {
-            snappedY = screenHeight / 2.0F - this.height / 2.0F;
-            this.horizontalSnaps.add(screenHeight / 2.0F);
-         }
-
-         for (DraggableComponent other : Ethane.getInstance().getDraggableRepository().getDraggables()) {
-            if (other != this) {
-               this.checkSnapX(rawX, other.getX(), 4.0F, () -> this.verticalSnaps.add(other.getX()));
-               this.checkSnapX(rawX, other.getX() + other.getWidth(), 4.0F, () -> this.verticalSnaps.add(other.getX() + other.getWidth()));
-               this.checkSnapX(rawX + this.width, other.getX(), 4.0F, () -> this.verticalSnaps.add(other.getX()));
-               this.checkSnapX(rawX + this.width, other.getX() + other.getWidth(), 4.0F, () -> this.verticalSnaps.add(other.getX() + other.getWidth()));
-               this.checkSnapX(
-                  rawX + this.width / 2.0F, other.getX() + other.getWidth() / 2.0F, 4.0F, () -> this.verticalSnaps.add(other.getX() + other.getWidth() / 2.0F)
-               );
-               this.checkSnapY(rawY, other.getY(), 4.0F, () -> this.horizontalSnaps.add(other.getY()));
-               this.checkSnapY(rawY, other.getY() + other.getHeight(), 4.0F, () -> this.horizontalSnaps.add(other.getY() + other.getHeight()));
-               this.checkSnapY(rawY + this.height, other.getY(), 4.0F, () -> this.horizontalSnaps.add(other.getY()));
-               this.checkSnapY(rawY + this.height, other.getY() + other.getHeight(), 4.0F, () -> this.horizontalSnaps.add(other.getY() + other.getHeight()));
-               this.checkSnapY(
-                  rawY + this.height / 2.0F,
-                  other.getY() + other.getHeight() / 2.0F,
-                  4.0F,
-                  () -> this.horizontalSnaps.add(other.getY() + other.getHeight() / 2.0F)
-               );
+         } else {
+            float rawX = mouseX - this.dragOffsetX;
+            float rawY = mouseY - this.dragOffsetY;
+            float threshold = 4.0F;
+            float screenWidth = mc.method_22683().method_4486();
+            float screenHeight = mc.method_22683().method_4502();
+            this.verticalSnaps.clear();
+            this.horizontalSnaps.clear();
+            float snappedX = rawX;
+            float snappedY = rawY;
+            float centerX = rawX + this.width / 2.0F;
+            if (Math.abs(centerX - screenWidth / 2.0F) < 4.0F) {
+               snappedX = screenWidth / 2.0F - this.width / 2.0F;
+               this.verticalSnaps.add(screenWidth / 2.0F);
             }
-         }
 
-         if (!this.verticalSnaps.isEmpty()) {
-            float minDiff = Float.MAX_VALUE;
-            float finalX = rawX;
+            float centerY = rawY + this.height / 2.0F;
+            if (Math.abs(centerY - screenHeight / 2.0F) < 4.0F) {
+               snappedY = screenHeight / 2.0F - this.height / 2.0F;
+               this.horizontalSnaps.add(screenHeight / 2.0F);
+            }
 
-            for (float vSnap : this.verticalSnaps) {
-               float diffL = Math.abs(rawX - vSnap);
-               float diffR = Math.abs(rawX + this.width - vSnap);
-               float diffC = Math.abs(rawX + this.width / 2.0F - vSnap);
-               if (diffL < 4.0F && diffL < minDiff) {
-                  minDiff = diffL;
-                  finalX = vSnap;
-               }
-
-               if (diffR < 4.0F && diffR < minDiff) {
-                  minDiff = diffR;
-                  finalX = vSnap - this.width;
-               }
-
-               if (diffC < 4.0F && diffC < minDiff) {
-                  minDiff = diffC;
-                  finalX = vSnap - this.width / 2.0F;
+            for (DraggableComponent other : Ethane.getInstance().getDraggableRepository().getDraggables()) {
+               if (other != this) {
+                  this.checkSnapX(rawX, other.getX(), 4.0F, () -> this.verticalSnaps.add(other.getX()));
+                  this.checkSnapX(rawX, other.getX() + other.getWidth(), 4.0F, () -> this.verticalSnaps.add(other.getX() + other.getWidth()));
+                  this.checkSnapX(rawX + this.width, other.getX(), 4.0F, () -> this.verticalSnaps.add(other.getX()));
+                  this.checkSnapX(rawX + this.width, other.getX() + other.getWidth(), 4.0F, () -> this.verticalSnaps.add(other.getX() + other.getWidth()));
+                  this.checkSnapX(
+                     rawX + this.width / 2.0F, other.getX() + other.getWidth() / 2.0F, 4.0F, () -> this.verticalSnaps.add(other.getX() + other.getWidth() / 2.0F)
+                  );
+                  this.checkSnapY(rawY, other.getY(), 4.0F, () -> this.horizontalSnaps.add(other.getY()));
+                  this.checkSnapY(rawY, other.getY() + other.getHeight(), 4.0F, () -> this.horizontalSnaps.add(other.getY() + other.getHeight()));
+                  this.checkSnapY(rawY + this.height, other.getY(), 4.0F, () -> this.horizontalSnaps.add(other.getY()));
+                  this.checkSnapY(rawY + this.height, other.getY() + other.getHeight(), 4.0F, () -> this.horizontalSnaps.add(other.getY() + other.getHeight()));
+                  this.checkSnapY(
+                     rawY + this.height / 2.0F,
+                     other.getY() + other.getHeight() / 2.0F,
+                     4.0F,
+                     () -> this.horizontalSnaps.add(other.getY() + other.getHeight() / 2.0F)
+                  );
                }
             }
 
-            snappedX = finalX;
-         }
+            if (!this.verticalSnaps.isEmpty()) {
+               float minDiff = Float.MAX_VALUE;
+               float finalX = rawX;
 
-         if (!this.horizontalSnaps.isEmpty()) {
-            float minDiff = Float.MAX_VALUE;
-            float finalY = rawY;
+               for (float vSnap : this.verticalSnaps) {
+                  float diffL = Math.abs(rawX - vSnap);
+                  float diffR = Math.abs(rawX + this.width - vSnap);
+                  float diffC = Math.abs(rawX + this.width / 2.0F - vSnap);
+                  if (diffL < 4.0F && diffL < minDiff) {
+                     minDiff = diffL;
+                     finalX = vSnap;
+                  }
 
-            for (float hSnap : this.horizontalSnaps) {
-               float diffT = Math.abs(rawY - hSnap);
-               float diffB = Math.abs(rawY + this.height - hSnap);
-               float diffCx = Math.abs(rawY + this.height / 2.0F - hSnap);
-               if (diffT < 4.0F && diffT < minDiff) {
-                  minDiff = diffT;
-                  finalY = hSnap;
+                  if (diffR < 4.0F && diffR < minDiff) {
+                     minDiff = diffR;
+                     finalX = vSnap - this.width;
+                  }
+
+                  if (diffC < 4.0F && diffC < minDiff) {
+                     minDiff = diffC;
+                     finalX = vSnap - this.width / 2.0F;
+                  }
                }
 
-               if (diffB < 4.0F && diffB < minDiff) {
-                  minDiff = diffB;
-                  finalY = hSnap - this.height;
-               }
-
-               if (diffCx < 4.0F && diffCx < minDiff) {
-                  minDiff = diffCx;
-                  finalY = hSnap - this.height / 2.0F;
-               }
+               snappedX = finalX;
             }
 
-            snappedY = finalY;
-         }
+            if (!this.horizontalSnaps.isEmpty()) {
+               float minDiff = Float.MAX_VALUE;
+               float finalY = rawY;
 
-         this.x = snappedX;
-         this.y = snappedY;
-         SaveUtil.markDirty();
+               for (float hSnap : this.horizontalSnaps) {
+                  float diffT = Math.abs(rawY - hSnap);
+                  float diffB = Math.abs(rawY + this.height - hSnap);
+                  float diffCx = Math.abs(rawY + this.height / 2.0F - hSnap);
+                  if (diffT < 4.0F && diffT < minDiff) {
+                     minDiff = diffT;
+                     finalY = hSnap;
+                  }
+
+                  if (diffB < 4.0F && diffB < minDiff) {
+                     minDiff = diffB;
+                     finalY = hSnap - this.height;
+                  }
+
+                  if (diffCx < 4.0F && diffCx < minDiff) {
+                     minDiff = diffCx;
+                     finalY = hSnap - this.height / 2.0F;
+                  }
+               }
+
+               snappedY = finalY;
+            }
+
+            this.x = snappedX;
+            this.y = snappedY;
+            SaveUtil.markDirty();
+         }
       }
+
+      this.mouseDownLast = mouseDown;
    }
 
    private void checkSnapX(float val, float target, float threshold, Runnable onSnap) {

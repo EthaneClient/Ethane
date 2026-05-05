@@ -24,6 +24,8 @@ import net.minecraft.class_3298;
 import net.minecraft.class_3300;
 
 public class MsdfFont {
+   private static final String PRIMARY_NAMESPACE = "dv4d-client";
+   private static final String[] FALLBACK_NAMESPACES = new String[]{"dv4d-client", "ethane"};
    private final String name;
    private final int textureId;
    private final float range;
@@ -42,7 +44,13 @@ public class MsdfFont {
       if (data == null) {
          throw new RuntimeException("Failed to read font data: " + dataPath);
       } else {
-         class_1044 abstractTexture = class_310.method_1551().method_1531().method_4619(class_2960.method_60655("ethane", atlasPath));
+         class_2960 atlasLocation;
+         try {
+            atlasLocation = resolveLocation(manager, atlasPath);
+         } catch (IOException e) {
+            throw new RuntimeException("Failed to locate font atlas: " + atlasPath, e);
+         }
+         class_1044 abstractTexture = class_310.method_1551().method_1531().method_4619(atlasLocation);
          ((AbstractTextureAccessor)abstractTexture)
             .setSampler(
                RenderSystem.getSamplerCache().method_75293(AddressMode.CLAMP_TO_EDGE, AddressMode.CLAMP_TO_EDGE, FilterMode.LINEAR, FilterMode.LINEAR, false)
@@ -123,13 +131,29 @@ public class MsdfFont {
    }
 
    private static InputStream getStream(class_3300 manager, String path) throws IOException {
-      class_2960 location = path.contains(":") ? class_2960.method_60654(path) : class_2960.method_60655("ethane", path);
-      Optional<class_3298> resource = manager.method_14486(location);
-      if (resource.isEmpty()) {
-         throw new IOException("Resource not found: " + location);
-      } else {
-         return resource.get().method_14482();
+      class_2960 location = resolveLocation(manager, path);
+      return manager.method_14486(location).orElseThrow(() -> new IOException("Resource not found: " + location)).method_14482();
+   }
+
+   private static class_2960 resolveLocation(class_3300 manager, String path) throws IOException {
+      if (path.contains(":")) {
+         class_2960 direct = class_2960.method_60654(path);
+         if (manager.method_14486(direct).isPresent()) {
+            return direct;
+         }
+         throw new IOException("Resource not found: " + direct);
       }
+
+      for (String namespace : FALLBACK_NAMESPACES) {
+         class_2960 loc = class_2960.method_60655(namespace, path);
+         if (manager.method_14486(loc).isPresent()) {
+            return loc;
+         }
+      }
+
+      // As a last resort, preserve old behavior but with a better error.
+      class_2960 primary = class_2960.method_60655(PRIMARY_NAMESPACE, path);
+      throw new IOException("Resource not found in any namespace: " + primary);
    }
 
    @Generated

@@ -36,7 +36,13 @@ public class GuiMixin {
       int height = this.field_2035.method_22683().method_4506();
       int fbo = MgfxShaderHelper.framebufferId(this.field_2035.method_1522());
       float scale = this.field_2035.method_22683().method_4495();
-      MgfxRenderer renderer = Ethane.getInstance().getRenderer();
+      Ethane ethane = Ethane.getInstance();
+      if (ethane == null) {
+         GlStates.pop();
+         return;
+      }
+
+      MgfxRenderer renderer = ethane.getRenderer();
       if (renderer == null) {
          GlStates.pop();
          return;
@@ -50,7 +56,7 @@ public class GuiMixin {
       }
 
       GlStateManager._glBindFramebuffer(36160, renderer.getContext().getFbo());
-      EventDispatcher.dispatch(new Render2DEvent(Ethane.getInstance().getRenderer().getContext(), guiGraphics, deltaTracker.method_60637(false)));
+      EventDispatcher.dispatch(new Render2DEvent(renderer.getContext(), guiGraphics, deltaTracker.method_60637(false)));
       MgfxQueueRenderer.flush();
       renderer.getContext().finishFrame();
       GlStates.pop();

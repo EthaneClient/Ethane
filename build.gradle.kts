@@ -14,6 +14,24 @@ repositories {
 }
 
 loom {
+    runs {
+        named("client") {
+            // Fixes crashes on low default heap and silences JNA native-access warnings on newer JDKs.
+            // Keep heap moderate to leave room for LWJGL/native allocations on low-RAM systems.
+            vmArgs(
+                "-Xmx768m",
+                // Avoid native OOM on some Windows setups by forcing the heap above the low 4G/32G ranges.
+                "-XX:HeapBaseMinAddress=32g",
+                // Reduce JIT/native pressure on low-commit systems.
+                "-XX:CICompilerCount=2",
+                "-XX:-TieredCompilation",
+                "-XX:ReservedCodeCacheSize=128m",
+                // Lower native reservation footprint vs G1 on some systems.
+                "-XX:+UseSerialGC",
+                "--enable-native-access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 configurations.all {
@@ -32,6 +50,12 @@ dependencies {
     minecraft("com.mojang:minecraft:1.21.11")
     mappings("net.fabricmc:intermediary:1.21.11:v2")
     modImplementation("net.fabricmc:fabric-loader:0.17.3")
+    // Only pull the Fabric Resource Loader subset.
+    // Full Fabric API currently fails under this project's intermediary setup due to mixin signature mismatches.
+    modImplementation("net.fabricmc.fabric-api:fabric-api-base:1.0.3+bedab31ede")
+    modImplementation("net.fabricmc.fabric-api:fabric-resource-conditions-api-v1:5.0.32+bf3e27eade")
+    modImplementation("net.fabricmc.fabric-api:fabric-resource-loader-v0:3.2.6+bf3e27eade")
+    modImplementation("net.fabricmc.fabric-api:fabric-resource-loader-v1:1.0.6+bedab31ede")
     implementation("org.lwjgl:lwjgl-nanovg:3.3.3")
     implementation("org.lwjgl:lwjgl-nanovg::natives-windows")
     implementation("org.lwjgl:lwjgl-nanovg::natives-macos-arm64")

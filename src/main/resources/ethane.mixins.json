@@ -4,6 +4,12 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [
+    "accessor.AbstractTextureAccessor",
+    "accessor.ChatScreenAccessor",
+    "accessor.CommandSuggestionsAccessor",
+    "accessor.LivingEntityAccessor",
+    "accessor.ServerboundPlayerMovePacketAccessor",
+    "accessor.SuggestionsListAccessor",
     "client.MinecraftMixin",
     "network.ClientPacketListenerMixin",
     "network.ConnectionMixin",

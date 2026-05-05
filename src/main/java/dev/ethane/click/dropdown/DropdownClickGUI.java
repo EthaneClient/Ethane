@@ -22,6 +22,7 @@ public class DropdownClickGUI extends class_437 {
    public final List<CategoryComponent> categories = new ArrayList<>();
    private final Stopwatch stopwatch = new Stopwatch();
    private boolean closing;
+   private boolean initialized;
    private static String pendingTooltip;
    private static float pendingX;
    private static float pendingY;
@@ -35,6 +36,7 @@ public class DropdownClickGUI extends class_437 {
    }
 
    protected void method_25426() {
+      this.initialized = true;
       this.activeTooltip = null;
       this.closing = false;
       this.categories.clear();
@@ -67,6 +69,11 @@ public class DropdownClickGUI extends class_437 {
    }
 
    public void method_25394(@NonNull class_332 guiGraphics, int mouseX, int mouseY, float delta) {
+      // Some environments/mappings can fail to call the screen init hook; ensure we build components once.
+      if (!this.initialized || this.categories.isEmpty()) {
+         this.method_25426();
+      }
+
       if (!ClickGUIModule.drawingBloom) {
          pendingTooltip = null;
       }
