@@ -1,0 +1,46 @@
+package dev.ethane.feature.module.defined.movement;
+
+import dev.ethane.event.defined.press.MoveInputEvent;
+import dev.ethane.event.subscriber.Subscribe;
+import dev.ethane.feature.helper.impl.player.rotation.RotationHelper;
+import dev.ethane.feature.module.Module;
+import dev.ethane.feature.module.ModuleCategory;
+import dev.ethane.utils.math.MovementUtil;
+import net.minecraft.class_3532;
+
+public class MovementFixModule extends Module {
+   public MovementFixModule() {
+      super("Movement Fix", "Locks your movement to your rotations.", ModuleCategory.MOVEMENT);
+   }
+
+   @Subscribe
+   public void onMoveInput(MoveInputEvent event) {
+      float forward = event.getForward();
+      float strafe = event.getSideways();
+      if (forward != 0.0F || strafe != 0.0F) {
+         float angle = (float)Math.toDegrees(
+            MovementUtil.getDirection(RotationHelper.getClientHandler().getYawOr(this.mc.field_1724.method_36454()), forward, strafe)
+         );
+         float closestForward = 0.0F;
+         float closestSideways = 0.0F;
+         float closestDifference = Float.MAX_VALUE;
+
+         for (float predictedForward = -1.0F; predictedForward <= 1.0F; predictedForward++) {
+            for (float predictedStrafe = -1.0F; predictedStrafe <= 1.0F; predictedStrafe++) {
+               if (predictedStrafe != 0.0F || predictedForward != 0.0F) {
+                  float predictedAngle = (float)Math.toDegrees(MovementUtil.getDirection(this.mc.field_1724.method_36454(), predictedForward, predictedStrafe));
+                  double difference = class_3532.method_15356(angle, predictedAngle);
+                  if (difference < closestDifference) {
+                     closestDifference = (float)difference;
+                     closestForward = predictedForward;
+                     closestSideways = predictedStrafe;
+                  }
+               }
+            }
+         }
+
+         event.setForward(closestForward);
+         event.setSideways(closestSideways);
+      }
+   }
+}

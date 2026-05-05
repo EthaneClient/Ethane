@@ -14,7 +14,6 @@ repositories {
 }
 
 loom {
-    accessWidenerPath.set(file("src/main/resources/dv4dclient.accesswidener"))
 }
 
 configurations.all {
@@ -30,10 +29,9 @@ configurations.all {
 dependencies {
     compileOnly("org.projectlombok:lombok:1.18.42")
     annotationProcessor("org.projectlombok:lombok:1.18.42")
-    minecraft("com.mojang:minecraft:1.21.10")
-    mappings("net.fabricmc:yarn:1.21.10+build.2:v2")
+    minecraft("com.mojang:minecraft:1.21.11")
+    mappings("net.fabricmc:intermediary:1.21.11:v2")
     modImplementation("net.fabricmc:fabric-loader:0.17.3")
-    modImplementation("net.fabricmc.fabric-api:fabric-api:0.136.0+1.21.10")
     implementation("org.lwjgl:lwjgl-nanovg:3.3.3")
     implementation("org.lwjgl:lwjgl-nanovg::natives-windows")
     implementation("org.lwjgl:lwjgl-nanovg::natives-macos-arm64")
@@ -59,6 +57,29 @@ java {
     withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+}
+
+sourceSets {
+    main {
+        java {
+            exclude("dev/ethane/feature/scripting/**")
+            exclude("dev/ethane/feature/command/defined/ScriptsCommand.java")
+            exclude("dev/ethane/network/**")
+            exclude("dev/ethane/proto/**")
+            exclude("dev/ethane/utils/simulation/CachedPlayerSimulation.java")
+            exclude("dev/ethane/utils/simulation/PlayerSimulation.java")
+            exclude("dev/ethane/utils/simulation/PlayerSimulationCache.java")
+            exclude("dev/ethane/utils/simulation/SimulatedPlayer.java")
+            exclude("dev/ethane/utils/simulation/SimulatedPlayerCache.java")
+            exclude("dev/ethane/utils/simulation/SimulatedPlayerSnapshot.java")
+            exclude("dev/ethane/feature/module/defined/other/disabler/**")
+            exclude("dev/ethane/feature/module/defined/other/AntiLogBypassModule.java")
+            exclude("dev/ethane/feature/module/defined/render/ChatModule.java")
+            exclude("dev/ethane/mixin/client/entity/EntityMixin.java")
+            exclude("dev/ethane/mixin/render/ChatComponentMixin.java")
+            exclude("dev/ethane/mixin/render/ChatScreenMixin.java")
+        }
+    }
 }
 
 tasks.jar {

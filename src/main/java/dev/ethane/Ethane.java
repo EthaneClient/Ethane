@@ -1,0 +1,142 @@
+package dev.ethane;
+
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import dev.aether.MgfxRenderer;
+import dev.ethane.feature.binding.repository.BindRepository;
+import dev.ethane.feature.command.defined.module.BindCommand;
+import dev.ethane.feature.command.defined.module.HideCommand;
+import dev.ethane.feature.command.defined.module.ToggleCommand;
+import dev.ethane.feature.command.repository.CommandRepository;
+import dev.ethane.feature.drag.DraggableRepository;
+import dev.ethane.feature.helper.impl.ServerObserver;
+import dev.ethane.feature.helper.impl.notification.NotificationHelper;
+import dev.ethane.feature.helper.impl.player.timer.TimerHelper;
+import dev.ethane.feature.module.defined.combat.AuraModule;
+import dev.ethane.feature.module.defined.combat.AutoShieldBreakModule;
+import dev.ethane.feature.module.defined.combat.SuperKnockbackModule;
+import dev.ethane.feature.module.defined.combat.criticals.CriticalsModule;
+import dev.ethane.feature.module.defined.combat.velocity.VelocityModule;
+import dev.ethane.feature.module.defined.movement.FastStopModule;
+import dev.ethane.feature.module.defined.movement.MovementFixModule;
+import dev.ethane.feature.module.defined.movement.SprintModule;
+import dev.ethane.feature.module.defined.movement.flight.FlightModule;
+import dev.ethane.feature.module.defined.movement.noSlow.NoSlowModule;
+import dev.ethane.feature.module.defined.movement.noWeb.NoWebModule;
+import dev.ethane.feature.module.defined.movement.speed.SpeedModule;
+import dev.ethane.feature.module.defined.other.AntiCheatSnifferModule;
+import dev.ethane.feature.module.defined.other.CrystalOptimizerModule;
+import dev.ethane.feature.module.defined.player.nofall.NoFallModule;
+import dev.ethane.feature.module.defined.render.AnimationsModule;
+import dev.ethane.feature.module.defined.render.ArrayListModule;
+import dev.ethane.feature.module.defined.render.CameraClipModule;
+import dev.ethane.feature.module.defined.render.ClickGUIModule;
+import dev.ethane.feature.module.defined.render.InterfaceModule;
+import dev.ethane.feature.module.repository.ModuleRepository;
+import dev.ethane.utils.data.SaveUtil;
+import lombok.Generated;
+
+public class Ethane {
+   private static Ethane instance;
+   private final BindRepository bindRepository;
+   private final DraggableRepository draggableRepository;
+   private ModuleRepository moduleRepository;
+   private CommandRepository commandRepository;
+   private MgfxRenderer renderer;
+   private final ScheduledExecutorService autoSaveExecutor = Executors.newSingleThreadScheduledExecutor();
+
+   private Ethane() {
+      instance = this;
+      this.bindRepository = new BindRepository();
+      this.draggableRepository = new DraggableRepository();
+   }
+
+   public static Ethane getInstance() {
+      return instance;
+   }
+
+   public void runInitializations() {
+      System.setProperty("java.net.preferIPv4Stack", "true");
+      ServerObserver.setInstance();
+      NotificationHelper.setInstance();
+      TimerHelper.setInstance();
+      if (this.renderer == null) {
+         this.renderer = new MgfxRenderer();
+      }
+
+      if (this.moduleRepository == null) {
+         this.moduleRepository = ModuleRepository.from(
+            new AuraModule(),
+            new CriticalsModule(),
+            new VelocityModule(),
+            new AutoShieldBreakModule(),
+            new SuperKnockbackModule(),
+            new NoFallModule(),
+            new SprintModule(),
+            new FastStopModule(),
+            new NoWebModule(),
+            new NoSlowModule(),
+            new SpeedModule(),
+            new FlightModule(),
+            new MovementFixModule(),
+            new ArrayListModule(),
+            new CameraClipModule(),
+            new AnimationsModule(),
+            new ClickGUIModule(),
+            new InterfaceModule(),
+            new AntiCheatSnifferModule(),
+            new CrystalOptimizerModule()
+         );
+      }
+
+      SaveUtil.loadBindings();
+      SaveUtil.loadConfig();
+      SaveUtil.loadDraggables();
+      if (this.commandRepository == null) {
+         this.commandRepository = CommandRepository.builder().put(new ToggleCommand(), new BindCommand(), new HideCommand()).build();
+      }
+
+      this.autoSaveExecutor.scheduleAtFixedRate(SaveUtil::saveAllAsync, 1L, 1L, TimeUnit.MINUTES);
+   }
+
+   public void shutdown() {
+      if (this.moduleRepository != null) {
+         ClickGUIModule clickGUIModule = this.moduleRepository.getModule(ClickGUIModule.class);
+         if (clickGUIModule != null) {
+            clickGUIModule.setEnabled(false);
+         }
+      }
+
+      SaveUtil.saveAll();
+   }
+
+   public static void setInstance() {
+      instance = new Ethane();
+   }
+
+   @Generated
+   public BindRepository getBindRepository() {
+      return this.bindRepository;
+   }
+
+   @Generated
+   public DraggableRepository getDraggableRepository() {
+      return this.draggableRepository;
+   }
+
+   @Generated
+   public ModuleRepository getModuleRepository() {
+      return this.moduleRepository;
+   }
+
+   @Generated
+   public CommandRepository getCommandRepository() {
+      return this.commandRepository;
+   }
+
+   @Generated
+   public MgfxRenderer getRenderer() {
+      return this.renderer;
+   }
+}
