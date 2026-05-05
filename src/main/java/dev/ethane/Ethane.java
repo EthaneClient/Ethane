@@ -27,7 +27,7 @@ import dev.ethane.feature.module.defined.movement.noWeb.NoWebModule;
 import dev.ethane.feature.module.defined.movement.speed.SpeedModule;
 import dev.ethane.feature.module.defined.other.AntiCheatSnifferModule;
 import dev.ethane.feature.module.defined.other.CrystalOptimizerModule;
-import dev.ethane.feature.module.defined.player.nofall.NoFallModule;
+import dev.ethane.feature.module.defined.player.NoFallModule;
 import dev.ethane.feature.module.defined.render.AnimationsModule;
 import dev.ethane.feature.module.defined.render.ArrayListModule;
 import dev.ethane.feature.module.defined.render.CameraClipModule;

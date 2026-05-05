@@ -31,6 +31,7 @@ public class ArrayListModule extends Module {
       return interfaceModule.fontTypeProperty.getValue() != InterfaceModule.FontType.MINECRAFT;
    });
    private final Property<Boolean> lowerCaseProperty = new BooleanProperty("Lower Case", false);
+   private final Property<Boolean> showSuffixProperty = new BooleanProperty("Show Suffix", true);
    private static final Map<String, ModuleAnimation> animationMap = new HashMap<>();
    private static int lastWidth;
    private static int lastHeight;
@@ -50,7 +51,7 @@ public class ArrayListModule extends Module {
       }
 
       this.font = loadedFont;
-      this.addProperties(new Property[]{this.themeProperty, this.fontShadowProperty, this.lowerCaseProperty});
+      this.addProperties(new Property[]{this.themeProperty, this.fontShadowProperty, this.lowerCaseProperty, this.showSuffixProperty});
    }
 
    private ModuleAnimation getAnimation(Module module) {
@@ -105,12 +106,12 @@ public class ArrayListModule extends Module {
             switch ((ArrayListModule.Theme)this.themeProperty.getValue()) {
                case BAR:
                   e.getContext()
-                     .drawRectangle(
-                        Rectangle.builder()
-                           .xywh((float)anim.getX() + width + 3.8F, currentY + 1.5F, 2.0F, 9.0F)
-                           .color(waveColor)
-                           .radius(0.0F, 2.5F, 2.5F, 0.0F)
-                     );
+                          .drawRectangle(
+                                  Rectangle.builder()
+                                          .xywh((float)anim.getX() + width + 3.8F, currentY + 1.5F, 2.0F, 9.0F)
+                                          .color(waveColor)
+                                          .radius(0.0F, 2.5F, 2.5F, 0.0F)
+                          );
                   break;
                case BORDER:
                   e.getContext().drawRectangle(Rectangle.builder().xywh((float)anim.getX() + width + 3.8F, currentY, 1.0F, 12.0F).color(waveColor));
@@ -130,44 +131,44 @@ public class ArrayListModule extends Module {
 
             if (interfaceModule.fontTypeProperty.getValue() == InterfaceModule.FontType.MINECRAFT) {
                e.getGraphics()
-                  .method_51433(this.mc.field_1772, name, (int)(anim.getX() + 3.0), (int)(currentY + 2.5), waveColor, this.fontShadowProperty.getValue());
-               if (module.getSuffix() != null) {
+                       .method_51433(this.mc.field_1772, name, (int)(anim.getX() + 3.0), (int)(currentY + 2.5), waveColor, this.fontShadowProperty.getValue());
+               if (module.getSuffix() != null && this.showSuffixProperty.getValue()) {
                   e.getGraphics()
-                     .method_51433(
-                        this.mc.field_1772,
-                        "- " + suffix,
-                        (int)(anim.getX() + 3.0 + this.mc.field_1772.method_1727(" " + name)),
-                        (int)(currentY + 2.5),
-                        new Color(211, 211, 211).getRGB(),
-                        this.fontShadowProperty.getValue()
-                     );
+                          .method_51433(
+                                  this.mc.field_1772,
+                                  "[" + suffix + "]",
+                                  (int)(anim.getX() + 3.0 + this.mc.field_1772.method_1727(" " + name)),
+                                  (int)(currentY + 2.5),
+                                  new Color(211, 211, 211).getRGB(),
+                                  this.fontShadowProperty.getValue()
+                          );
                }
             } else if (this.font != null) {
                e.getContext()
-                  .drawFont(Msdf.builder().font(this.font.getFont()).text(name).xy((float)(anim.getX() + 2.0), currentY + 0.5F).size(9.0F).color(waveColor));
-               if (module.getSuffix() != null) {
+                       .drawFont(Msdf.builder().font(this.font.getFont()).text(name).xy((float)(anim.getX() + 2.0), currentY + 0.5F).size(9.0F).color(waveColor));
+               if (module.getSuffix() != null && this.showSuffixProperty.getValue()) {
                   e.getContext()
-                     .drawFont(
-                        Msdf.builder()
-                           .font(this.font.getFont())
-                           .text("- " + suffix)
-                           .xy((float)(anim.getX() + 2.0 + this.font.getFont().width(" " + name, 9.0F)), currentY + 0.5F)
-                           .size(9.0F)
-                           .color(new Color(211, 211, 211))
-                     );
+                          .drawFont(
+                                  Msdf.builder()
+                                          .font(this.font.getFont())
+                                          .text("[" + suffix + "]")
+                                          .xy((float)(anim.getX() + 2.0 + this.font.getFont().width(" " + name, 9.0F)), currentY + 0.5F)
+                                          .size(9.0F)
+                                          .color(new Color(211, 211, 211))
+                          );
                }
             } else {
                e.getGraphics().method_51433(this.mc.field_1772, name, (int)(anim.getX() + 3.0), (int)(currentY + 2.5), waveColor, this.fontShadowProperty.getValue());
-               if (module.getSuffix() != null) {
+               if (module.getSuffix() != null && this.showSuffixProperty.getValue()) {
                   e.getGraphics()
-                     .method_51433(
-                        this.mc.field_1772,
-                        "- " + suffix,
-                        (int)(anim.getX() + 3.0 + this.mc.field_1772.method_1727(" " + name)),
-                        (int)(currentY + 2.5),
-                        new Color(211, 211, 211).getRGB(),
-                        this.fontShadowProperty.getValue()
-                     );
+                          .method_51433(
+                                  this.mc.field_1772,
+                                  "[" + suffix + "]",
+                                  (int)(anim.getX() + 3.0 + this.mc.field_1772.method_1727(" " + name)),
+                                  (int)(currentY + 2.5),
+                                  new Color(211, 211, 211).getRGB(),
+                                  this.fontShadowProperty.getValue()
+                          );
                }
             }
 
@@ -197,14 +198,16 @@ public class ArrayListModule extends Module {
    }
 
    private float getWidth(Module module, InterfaceModule interfaceModule) {
-      String name = module.getSuffix() == null ? module.getName() : module.getName() + " - " + module.getSuffix();
+      String name = (module.getSuffix() == null || !this.showSuffixProperty.getValue())
+              ? module.getName()
+              : module.getName() + " [" + module.getSuffix() + "]";
       if (this.lowerCaseProperty.getValue()) {
          name = name.toLowerCase();
       }
 
       return interfaceModule.fontTypeProperty.getValue() == InterfaceModule.FontType.MINECRAFT || this.font == null
-         ? this.mc.field_1772.method_1727(name)
-         : this.font.getFont().width(name, 9.0F);
+              ? this.mc.field_1772.method_1727(name)
+              : this.font.getFont().width(name, 9.0F);
    }
 
    @Override

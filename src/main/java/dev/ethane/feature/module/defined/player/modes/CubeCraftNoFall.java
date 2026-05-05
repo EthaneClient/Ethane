@@ -1,8 +1,8 @@
-package dev.ethane.feature.module.defined.player.nofall.modes;
+package dev.ethane.feature.module.defined.player.modes;
 
 import dev.ethane.event.defined.network.SendPacketEvent;
 import dev.ethane.event.subscriber.Subscribe;
-import dev.ethane.feature.module.defined.player.nofall.NoFallModule;
+import dev.ethane.feature.module.defined.player.NoFallModule;
 import dev.ethane.feature.module.property.impl.mode.ModuleMode;
 import dev.ethane.mixin.accessor.ServerboundPlayerMovePacketAccessor;
 import net.minecraft.class_2828;

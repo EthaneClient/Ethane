@@ -1,10 +1,10 @@
-package dev.ethane.feature.module.defined.player.nofall;
+package dev.ethane.feature.module.defined.player;
 
 import dev.ethane.feature.module.Module;
 import dev.ethane.feature.module.ModuleCategory;
-import dev.ethane.feature.module.defined.player.nofall.modes.CubeCraftNoFall;
-import dev.ethane.feature.module.defined.player.nofall.modes.SpoofNoFall;
-import dev.ethane.feature.module.defined.player.nofall.modes.VulcanNoFall;
+import dev.ethane.feature.module.defined.player.modes.CubeCraftNoFall;
+import dev.ethane.feature.module.defined.player.modes.SpoofNoFall;
+import dev.ethane.feature.module.defined.player.modes.VulcanNoFall;
 import dev.ethane.feature.module.property.Property;
 import dev.ethane.feature.module.property.impl.mode.ModeProperty;
 import dev.ethane.feature.module.property.impl.mode.ModuleMode;
