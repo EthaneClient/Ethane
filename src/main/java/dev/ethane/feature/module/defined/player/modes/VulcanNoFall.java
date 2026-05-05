@@ -1,8 +1,8 @@
-package dev.ethane.feature.module.defined.player.nofall.modes;
+package dev.ethane.feature.module.defined.player.modes;
 
 import dev.ethane.event.defined.player.PlayerMovementTickEvent;
 import dev.ethane.event.subscriber.Subscribe;
-import dev.ethane.feature.module.defined.player.nofall.NoFallModule;
+import dev.ethane.feature.module.defined.player.NoFallModule;
 import dev.ethane.feature.module.property.impl.mode.ModuleMode;
 
 public class VulcanNoFall extends ModuleMode<NoFallModule> {
