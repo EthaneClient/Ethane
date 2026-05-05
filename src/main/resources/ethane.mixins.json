@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "dev.ethane.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "accessor.AbstractTextureAccessor",
+    "accessor.ChatScreenAccessor",
+    "accessor.CommandSuggestionsAccessor",
+    "accessor.LivingEntityAccessor",
+    "accessor.ServerboundPlayerMovePacketAccessor",
+    "accessor.SuggestionsListAccessor",
+    "client.MinecraftMixin",
+    "network.ClientPacketListenerMixin",
+    "network.ConnectionMixin",
+    "input.KeyboardHandlerMixin",
+    "input.KeyboardInputMixin",
+    "input.MouseHandlerMixin",
+    "input.CommandSuggestionsMixin",
+    "client.entity.LocalPlayerMixin",
+    "client.entity.LivingEntityMixin",
+    "client.multiplayer.MultiPlayerGameModeMixin",
+    "client.block.WebBlockMixin"
+    ,
+    "render.GuiMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
