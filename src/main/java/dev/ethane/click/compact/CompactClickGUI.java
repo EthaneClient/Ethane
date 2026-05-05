@@ -140,6 +140,14 @@ public class CompactClickGUI extends class_437 {
     }
 
     private void renderInternal(int mouseX, int mouseY) {
+        openAnimation.process(closing ? 0.0 : 1.0);
+
+        if (closing && openAnimation.isFinished()) {
+            field_22787.method_1507(null);
+            Ethane.getInstance().getModuleRepository().getModule(ClickGUIModule.class).setEnabled(false);
+            return;
+        }
+
         MgfxContext ctx = Ethane.getInstance().getRenderer().getContext();
         float scale     = (float) openAnimation.getValue();
         if (scale <= 0f) return;
@@ -181,11 +189,6 @@ public class CompactClickGUI extends class_437 {
         drawContent(ctx, mouseX, mouseY);
 
         ctx.pop();
-
-        if (closing && openAnimation.isFinished()) {
-            field_22787.method_1507(null);
-            Ethane.getInstance().getModuleRepository().getModule(ClickGUIModule.class).setEnabled(false);
-        }
     }
 
     // ── Header ────────────────────────────────────────────────────────────────
