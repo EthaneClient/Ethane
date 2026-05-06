@@ -5,10 +5,12 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import dev.aether.MgfxRenderer;
 import dev.ethane.feature.binding.repository.BindRepository;
+import dev.ethane.feature.command.defined.ConfigCommand;
 import dev.ethane.feature.command.defined.module.BindCommand;
 import dev.ethane.feature.command.defined.module.HideCommand;
 import dev.ethane.feature.command.defined.module.ToggleCommand;
 import dev.ethane.feature.command.repository.CommandRepository;
+import dev.ethane.feature.config.ConfigRepository;
 import dev.ethane.feature.drag.DraggableRepository;
 import dev.ethane.feature.helper.impl.ServerObserver;
 import dev.ethane.feature.helper.impl.notification.NotificationHelper;
@@ -36,107 +38,118 @@ import dev.ethane.feature.module.defined.render.InterfaceModule;
 import dev.ethane.feature.module.repository.ModuleRepository;
 import dev.ethane.utils.data.SaveUtil;
 import lombok.Generated;
+import net.fabricmc.loader.api.FabricLoader;
 
 public class Ethane {
-   private static Ethane instance;
-   private final BindRepository bindRepository;
-   private final DraggableRepository draggableRepository;
-   private ModuleRepository moduleRepository;
-   private CommandRepository commandRepository;
-   private MgfxRenderer renderer;
-   private final ScheduledExecutorService autoSaveExecutor = Executors.newSingleThreadScheduledExecutor();
+    private static Ethane instance;
+    private final BindRepository bindRepository;
+    private final DraggableRepository draggableRepository;
+    private final ConfigRepository configRepository;
+    private ModuleRepository moduleRepository;
+    private CommandRepository commandRepository;
+    private MgfxRenderer renderer;
+    private final ScheduledExecutorService autoSaveExecutor = Executors.newSingleThreadScheduledExecutor();
 
-   private Ethane() {
-      instance = this;
-      this.bindRepository = new BindRepository();
-      this.draggableRepository = new DraggableRepository();
-   }
+    private Ethane() {
+        instance = this;
+        this.bindRepository = new BindRepository();
+        this.draggableRepository = new DraggableRepository();
+        this.configRepository = new ConfigRepository(FabricLoader.getInstance().getGameDir().toFile());
+    }
 
-   public static Ethane getInstance() {
-      return instance;
-   }
+    public static Ethane getInstance() {
+        return instance;
+    }
 
-   public void runInitializations() {
-      System.setProperty("java.net.preferIPv4Stack", "true");
-      ServerObserver.setInstance();
-      NotificationHelper.setInstance();
-      TimerHelper.setInstance();
-      if (this.renderer == null) {
-         this.renderer = new MgfxRenderer();
-      }
+    public void runInitializations() {
+        System.setProperty("java.net.preferIPv4Stack", "true");
+        ServerObserver.setInstance();
+        NotificationHelper.setInstance();
+        TimerHelper.setInstance();
+        if (this.renderer == null) {
+            this.renderer = new MgfxRenderer();
+        }
 
-      if (this.moduleRepository == null) {
-         this.moduleRepository = ModuleRepository.from(
-            new AuraModule(),
-            new CriticalsModule(),
-            new VelocityModule(),
-            new AutoShieldBreakModule(),
-            new SuperKnockbackModule(),
-            new NoFallModule(),
-            new SprintModule(),
-            new FastStopModule(),
-            new NoWebModule(),
-            new NoSlowModule(),
-            new SpeedModule(),
-            new FlightModule(),
-            new MovementFixModule(),
-            new ArrayListModule(),
-            new CameraClipModule(),
-            new AnimationsModule(),
-            new ClickGUIModule(),
-            new InterfaceModule(),
-            new AntiCheatSnifferModule(),
-            new CrystalOptimizerModule()
-         );
-      }
+        if (this.moduleRepository == null) {
+            this.moduleRepository = ModuleRepository.from(
+                    new AuraModule(),
+                    new CriticalsModule(),
+                    new VelocityModule(),
+                    new AutoShieldBreakModule(),
+                    new SuperKnockbackModule(),
+                    new NoFallModule(),
+                    new SprintModule(),
+                    new FastStopModule(),
+                    new NoWebModule(),
+                    new NoSlowModule(),
+                    new SpeedModule(),
+                    new FlightModule(),
+                    new MovementFixModule(),
+                    new ArrayListModule(),
+                    new CameraClipModule(),
+                    new AnimationsModule(),
+                    new ClickGUIModule(),
+                    new InterfaceModule(),
+                    new AntiCheatSnifferModule(),
+                    new CrystalOptimizerModule()
+            );
+        }
 
-      SaveUtil.loadBindings();
-      SaveUtil.loadConfig();
-      SaveUtil.loadDraggables();
-      if (this.commandRepository == null) {
-         this.commandRepository = CommandRepository.builder().put(new ToggleCommand(), new BindCommand(), new HideCommand()).build();
-      }
+        SaveUtil.loadBindings();
+        SaveUtil.loadConfig();
+        SaveUtil.loadDraggables();
 
-      this.autoSaveExecutor.scheduleAtFixedRate(SaveUtil::saveAllAsync, 1L, 1L, TimeUnit.MINUTES);
-   }
+        if (this.commandRepository == null) {
+            this.commandRepository = CommandRepository.builder()
+                    .put(new ToggleCommand(), new BindCommand(), new HideCommand(), new ConfigCommand())
+                    .build();
+        }
 
-   public void shutdown() {
-      if (this.moduleRepository != null) {
-         ClickGUIModule clickGUIModule = this.moduleRepository.getModule(ClickGUIModule.class);
-         if (clickGUIModule != null) {
-            clickGUIModule.setEnabled(false);
-         }
-      }
+        this.autoSaveExecutor.scheduleAtFixedRate(SaveUtil::saveAllAsync, 1L, 1L, TimeUnit.MINUTES);
+    }
 
-      SaveUtil.saveAll();
-   }
+    public void shutdown() {
+        if (this.moduleRepository != null) {
+            ClickGUIModule clickGUIModule = this.moduleRepository.getModule(ClickGUIModule.class);
+            if (clickGUIModule != null) {
+                clickGUIModule.setEnabled(false);
+            }
+        }
 
-   public static void setInstance() {
-      instance = new Ethane();
-   }
+        SaveUtil.saveAll();
+    }
 
-   @Generated
-   public BindRepository getBindRepository() {
-      return this.bindRepository;
-   }
+    public static void setInstance() {
+        instance = new Ethane();
+    }
 
-   @Generated
-   public DraggableRepository getDraggableRepository() {
-      return this.draggableRepository;
-   }
+    @Generated
+    public BindRepository getBindRepository() {
+        return this.bindRepository;
+    }
 
-   @Generated
-   public ModuleRepository getModuleRepository() {
-      return this.moduleRepository;
-   }
+    @Generated
+    public DraggableRepository getDraggableRepository() {
+        return this.draggableRepository;
+    }
 
-   @Generated
-   public CommandRepository getCommandRepository() {
-      return this.commandRepository;
-   }
+    @Generated
+    public ConfigRepository getConfigRepository() {
+        return this.configRepository;
+    }
 
-   @Generated
-   public MgfxRenderer getRenderer() {
-      return this.renderer;
-   }
+    @Generated
+    public ModuleRepository getModuleRepository() {
+        return this.moduleRepository;
+    }
+
+    @Generated
+    public CommandRepository getCommandRepository() {
+        return this.commandRepository;
+    }
+
+    @Generated
+    public MgfxRenderer getRenderer() {
+        return this.renderer;
+    }
 }
