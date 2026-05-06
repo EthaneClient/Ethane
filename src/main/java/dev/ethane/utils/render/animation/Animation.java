@@ -1,131 +1,171 @@
 package dev.ethane.utils.render.animation;
 
-import dev.ethane.utils.misc.Stopwatch;
-import lombok.Generated;
+import dev.ethane.utils.misc.TimerUtil;
 
 public class Animation {
-   private final Stopwatch timer = new Stopwatch();
-   private Easing easing;
-   private long duration;
-   private double startPoint;
-   private double endPoint;
-   private double value;
-   private boolean finished;
-   public boolean funny;
+    private final TimerUtil stopwatch = new TimerUtil();
+    private long duration;
+    private double startPoint, endPoint, value;
+    private boolean finished;
+    private Direction direction;
+    private Easing easing = Easing.LINEAR;
+    private boolean legacyMode = false;
+    public boolean funny;
 
-   public Animation(Easing easing, long duration) {
-      this.easing = easing;
-      this.duration = duration;
-   }
+    public Animation(int ms, double endPoint) {
+        this.duration = ms;
+        this.endPoint = endPoint;
+        this.value = 0;
+        this.direction = Direction.FORWARDS;
+    }
 
-   public void process(double endPoint) {
-      if (this.endPoint != endPoint) {
-         this.endPoint = endPoint;
-         this.reset();
-      } else {
-         this.finished = this.timer.elapsed(this.duration);
-         if (this.finished) {
-            this.value = endPoint;
+    public Animation(int ms, double endPoint, Direction direction) {
+        this.duration = ms;
+        this.endPoint = endPoint;
+        this.value = direction == Direction.FORWARDS ? 0 : endPoint;
+        this.direction = direction;
+    }
+
+    // Legacy API compatibility constructor.
+    public Animation(Easing easing, long duration) {
+        this.duration = duration;
+        this.easing = easing == null ? Easing.LINEAR : easing;
+        this.direction = Direction.FORWARDS;
+        this.legacyMode = true;
+    }
+
+    public void setDirection(Direction direction) {
+        this.legacyMode = false;
+        if (this.direction != direction) {
+            this.direction = direction;
+            this.startPoint = this.value;
+            this.stopwatch.reset();
+            this.finished = false;
+        }
+    }
+
+    public void setDuration(long duration) {
+        this.duration = duration;
+    }
+
+    protected double getEquation(double x) {
+        return x;
+    }
+
+    public void run() {
+        if (legacyMode) {
+            runLegacy();
             return;
-         }
-      }
+        }
+        if (this.finished) return;
+        this.finished = stopwatch.hasTimeElapsed(duration);
+        double progress = getProgress();
+        double eased = getEquation(progress);
+        if (this.direction == Direction.FORWARDS) {
+            this.value = this.startPoint + (endPoint - this.startPoint) * eased;
+        } else {
+            this.value = this.startPoint - (this.startPoint * eased);
+        }
+        if (this.finished) {
+            this.value = this.direction == Direction.FORWARDS ? endPoint : 0;
+        }
+    }
 
-      double progress = this.easing.getFunction().apply(this.getProgress());
-      this.value = this.startPoint + (endPoint - this.startPoint) * progress;
-      if (Math.abs(this.value - endPoint) < 0.05 && this.funny) {
-         this.value = endPoint;
-         this.finished = true;
-      }
-   }
+    public Double getOutput() {
+        run();
+        return this.value;
+    }
 
-   private double getProgress() {
-      return (double)(System.currentTimeMillis() - this.timer.getLastMS()) / this.duration;
-   }
+    public boolean finished(Direction direction) {
+        return this.finished && this.direction == direction;
+    }
 
-   public void reset() {
-      this.timer.reset();
-      this.startPoint = this.value;
-      this.finished = false;
-   }
+    public boolean isDone() {
+        return this.finished;
+    }
 
-   public void restart() {
-      this.timer.reset();
-      this.startPoint = 0.0;
-      this.finished = false;
-   }
+    public void jumpToEnd() {
+        this.finished = true;
+        this.value = this.direction == Direction.FORWARDS ? endPoint : 0;
+    }
 
-   @Generated
-   public Stopwatch getTimer() {
-      return this.timer;
-   }
+    public float getFloatValue() {
+        return (float) value;
+    }
 
-   @Generated
-   public Easing getEasing() {
-      return this.easing;
-   }
+    // ===== Legacy API compatibility =====
+    public void process(double endPoint) {
+        this.legacyMode = true;
+        if (this.endPoint != endPoint) {
+            this.endPoint = endPoint;
+            this.startPoint = this.value;
+            this.stopwatch.reset();
+            this.finished = false;
+        }
+        runLegacy();
+    }
 
-   @Generated
-   public long getDuration() {
-      return this.duration;
-   }
+    public void setEasing(Easing easing) {
+        this.legacyMode = true;
+        this.easing = easing == null ? Easing.LINEAR : easing;
+    }
 
-   @Generated
-   public double getStartPoint() {
-      return this.startPoint;
-   }
+    public boolean isFinished() {
+        run();
+        return this.finished;
+    }
 
-   @Generated
-   public double getEndPoint() {
-      return this.endPoint;
-   }
+    public double getValue() {
+        run();
+        return this.value;
+    }
 
-   @Generated
-   public double getValue() {
-      return this.value;
-   }
+    private void runLegacy() {
+        if (this.finished) {
+            return;
+        }
+        this.finished = stopwatch.hasTimeElapsed(duration);
+        double progress = getProgress();
+        double eased = easing.getFunction().apply(progress);
+        this.value = this.startPoint + (this.endPoint - this.startPoint) * eased;
+        if (this.finished) {
+            this.value = this.endPoint;
+        }
+        if (Math.abs(this.value - this.endPoint) < 0.05 && this.funny) {
+            this.value = this.endPoint;
+            this.finished = true;
+        }
+    }
 
-   @Generated
-   public boolean isFinished() {
-      return this.finished;
-   }
+    private double getProgress() {
+        if (duration <= 0L) {
+            return 1.0;
+        }
+        return Math.min(1.0, (double) stopwatch.getElapsedTime() / (double) duration);
+    }
 
-   @Generated
-   public boolean isFunny() {
-      return this.funny;
-   }
+    // Legacy mutable state helpers used by older UI code.
+    public void setStartPoint(double startPoint) {
+        this.startPoint = startPoint;
+    }
 
-   @Generated
-   public void setEasing(Easing easing) {
-      this.easing = easing;
-   }
+    public void setEndPoint(double endPoint) {
+        this.endPoint = endPoint;
+    }
 
-   @Generated
-   public void setDuration(long duration) {
-      this.duration = duration;
-   }
+    public void setValue(double value) {
+        this.value = value;
+    }
 
-   @Generated
-   public void setStartPoint(double startPoint) {
-      this.startPoint = startPoint;
-   }
+    public void setFinished(boolean finished) {
+        this.finished = finished;
+    }
 
-   @Generated
-   public void setEndPoint(double endPoint) {
-      this.endPoint = endPoint;
-   }
+    public double getStartPoint() {
+        return this.startPoint;
+    }
 
-   @Generated
-   public void setValue(double value) {
-      this.value = value;
-   }
-
-   @Generated
-   public void setFinished(boolean finished) {
-      this.finished = finished;
-   }
-
-   @Generated
-   public void setFunny(boolean funny) {
-      this.funny = funny;
-   }
+    public double getEndPoint() {
+        return this.endPoint;
+    }
 }

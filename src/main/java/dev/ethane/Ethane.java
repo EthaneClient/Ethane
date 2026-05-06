@@ -24,8 +24,6 @@ import dev.ethane.feature.module.defined.movement.FastStopModule;
 import dev.ethane.feature.module.defined.movement.MovementFixModule;
 import dev.ethane.feature.module.defined.movement.KeepSprintModule;
 import dev.ethane.feature.module.defined.movement.NoJumpDelayModule;
-import dev.ethane.feature.module.defined.movement.SneakModule;
-import dev.ethane.feature.module.defined.movement.VClipModule;
 import dev.ethane.feature.module.defined.movement.SprintModule;
 import dev.ethane.feature.module.defined.movement.flight.FlightModule;
 import dev.ethane.feature.module.defined.movement.noSlow.NoSlowModule;
@@ -34,16 +32,15 @@ import dev.ethane.feature.module.defined.movement.speed.SpeedModule;
 import dev.ethane.feature.module.defined.other.AntiCheatSnifferModule;
 import dev.ethane.feature.module.defined.other.CrystalOptimizerModule;
 import dev.ethane.feature.module.defined.combat.ReachModule;
+import dev.ethane.feature.module.defined.other.disabler.DisablerModule;
 import dev.ethane.feature.module.defined.player.AntiFireballModule;
 import dev.ethane.feature.module.defined.player.BedNukerModule;
-import dev.ethane.feature.module.defined.player.DisablerModule;
 import dev.ethane.feature.module.defined.player.BlinkModule;
 import dev.ethane.feature.module.defined.player.ChestStealerModule;
 import dev.ethane.feature.module.defined.player.InventoryManagerModule;
-import dev.ethane.feature.module.defined.player.MileyCyrusModule;
-import dev.ethane.feature.module.defined.player.TimerModule;
 import dev.ethane.feature.module.defined.player.NoFallModule;
 import dev.ethane.feature.module.defined.render.AnimationsModule;
+import dev.ethane.feature.module.defined.render.TargetHUDModule;
 import dev.ethane.feature.module.defined.render.*;
 import dev.ethane.feature.module.repository.ModuleRepository;
 import dev.ethane.utils.data.SaveUtil;
@@ -94,17 +91,13 @@ public class Ethane {
                     new DisablerModule(),
                     new ChestStealerModule(),
                     new InventoryManagerModule(),
-                    new MileyCyrusModule(),
                     new BlinkModule(),
-                    new TimerModule(),
                     new SprintModule(),
                     new FastStopModule(),
                     new NoWebModule(),
                     new NoSlowModule(),
                     new SpeedModule(),
                     new FlightModule(),
-                    new SneakModule(),
-                    new VClipModule(),
                     new NoJumpDelayModule(),
                     new KeepSprintModule(),
                     new MovementFixModule(),
@@ -117,6 +110,7 @@ public class Ethane {
                     new NoFOVModule(),
                     new ClickGUIModule(),
                     new InterfaceModule(),
+                    new TargetHUDModule(),
                     new AntiCheatSnifferModule(),
                     new CrystalOptimizerModule()
             );

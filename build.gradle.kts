@@ -125,8 +125,6 @@ sourceSets {
             exclude("dev/ethane/feature/module/defined/render/NametagsModule.java")
             exclude("dev/ethane/feature/module/defined/render/TrailModule.java")
             exclude("dev/ethane/feature/module/defined/render/XrayModule.java")
-            exclude("dev/ethane/feature/module/defined/render/TargetHUDModule.java")
-            exclude("dev/ethane/feature/module/defined/render/elements/TargetHUDDraggableElement.java")
 
             // Additional client-start blockers (compile errors found via compileJava log).
             exclude("dev/ethane/feature/module/defined/combat/FakeLagModule.java")

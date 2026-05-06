@@ -12,7 +12,9 @@ import dev.ethane.feature.module.defined.render.InterfaceModule;
 import dev.ethane.utils.misc.StringUtil;
 import dev.ethane.utils.render.ColorUtil;
 import dev.ethane.utils.render.animation.Animation;
-import dev.ethane.utils.render.animation.Easing;
+import dev.ethane.utils.render.animation.DecelerateAnimation;
+import dev.ethane.utils.render.animation.Direction;
+import dev.ethane.utils.render.animation.SmoothStepAnimation;
 import lombok.Generated;
 
 /**
@@ -30,9 +32,9 @@ public class CompactCategoryComponent {
     private final MgfxFont font;
 
     // Hover glow animation
-    private final Animation hoverAnim = new Animation(Easing.SMOOTH, 200L);
+    private final Animation hoverAnim = new SmoothStepAnimation(200, 1.0, Direction.BACKWARDS);
     // Selection indicator (accent bar width)
-    private final Animation selectAnim = new Animation(Easing.OUT_QUART, 300L);
+    private final Animation selectAnim = new DecelerateAnimation(300, 1.0, Direction.BACKWARDS);
 
     public CompactCategoryComponent(ModuleCategory category, CompactClickGUI gui) {
         this.category = category;
@@ -47,8 +49,10 @@ public class CompactCategoryComponent {
         boolean hovered  = mouseX >= sideX && mouseX < sideX + sideW
                 && mouseY >= y     && mouseY < y + HEIGHT;
 
-        hoverAnim.process(hovered || selected ? 1.0 : 0.0);
-        selectAnim.process(selected ? 1.0 : 0.0);
+        hoverAnim.setDirection((hovered || selected) ? Direction.FORWARDS : Direction.BACKWARDS);
+        selectAnim.setDirection(selected ? Direction.FORWARDS : Direction.BACKWARDS);
+        float hoverValue = hoverAnim.getOutput().floatValue();
+        float selectValue = selectAnim.getOutput().floatValue();
 
         InterfaceModule ifm = Ethane.getInstance().getModuleRepository()
                 .getModule(InterfaceModule.class);
@@ -56,8 +60,8 @@ public class CompactCategoryComponent {
         int secondaryColor = ifm.secondaryColorProperty.getValue().getRGB();
 
         // Row background
-        if (hoverAnim.getValue() > 0.01) {
-            float alpha = (float)hoverAnim.getValue();
+        if (hoverValue > 0.01F) {
+            float alpha = hoverValue;
             int rowBg = selected ? 0xFF222232 : 0xFF1A1A25;
             
             ctx.drawRectangle(Rectangle.builder()
@@ -67,11 +71,11 @@ public class CompactCategoryComponent {
         }
 
         // Left accent bar (animated width)
-        if (selectAnim.getValue() > 0) {
+        if (selectValue > 0.0F) {
             float barH  = HEIGHT - 10f;
             float barW  = 2.5f;
             int barColor = ColorUtil.getWaveColor(primaryColor, secondaryColor, y);
-            int barAlpha = (int)(255 * selectAnim.getValue());
+            int barAlpha = (int)(255 * selectValue);
             barColor     = (barColor & 0x00FFFFFF) | (barAlpha << 24);
             ctx.drawRectangle(Rectangle.builder()
                     .xywh(sideX + 4, y + 5, barW, barH)
@@ -102,7 +106,7 @@ public class CompactCategoryComponent {
                 ? CompactClickGUI.TEXT_PRI
                 : hovered
                 ? ColorUtil.interpolate(CompactClickGUI.TEXT_MUT, CompactClickGUI.TEXT_SEC,
-                hoverAnim.getValue())
+                hoverValue)
                 : CompactClickGUI.TEXT_MUT;
 
         ctx.drawFont(Msdf.builder()

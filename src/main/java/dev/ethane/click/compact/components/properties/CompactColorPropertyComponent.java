@@ -100,8 +100,9 @@ public class CompactColorPropertyComponent extends PropertyComponent<ColorProper
             renderBri += (hsbCache[2] - renderBri) * 0.2f;
             float pdX = sbX + INSET + renderSat * sbClickW;
             float pdY = sbY + INSET + (1f - renderBri) * sbClickH;
-            ctx.drawRectangle(Rectangle.builder().xywh(pdX - 0.5f, pdY - 0.5f, 4f, 4f).radius(1.5f).color(-16777216));
-            ctx.drawRectangle(Rectangle.builder().xywh(pdX, pdY, 3f, 3f).radius(1.5f).color(getValue().getRGB()));
+            ctx.drawRectangle(Rectangle.builder().xywh(pdX - 1.0f, pdY - 1.0f, 5.0f, 5.0f).radius(2.0f).color(0xFF000000));
+            ctx.drawRectangle(Rectangle.builder().xywh(pdX - 0.5f, pdY - 0.5f, 4.0f, 4.0f).radius(2.0f).color(0xFFFFFFFF));
+            ctx.drawRectangle(Rectangle.builder().xywh(pdX + 0.5f, pdY + 0.5f, 2.0f, 2.0f).radius(1.0f).color(getValue().getRGB()));
 
             // Hue bar
             float hueY = sbY + SB_H + 4f;
@@ -124,8 +125,9 @@ public class CompactColorPropertyComponent extends PropertyComponent<ColorProper
 
             renderHue += (hue - renderHue) * 0.2f;
             float hpX = hueX + renderHue * hueW;
-            ctx.drawRectangle(Rectangle.builder().xywh(hpX - 0.5f, hueY - 0.5f, 4f, 4f).radius(1.5f).color(-16777216));
-            ctx.drawRectangle(Rectangle.builder().xywh(hpX, hueY, 3f, 3f).radius(1.5f).color(getValue().getRGB()));
+            ctx.drawRectangle(Rectangle.builder().xywh(hpX - 1.0f, hueY - 1.0f, 5.0f, 5.0f).radius(2.0f).color(0xFF000000));
+            ctx.drawRectangle(Rectangle.builder().xywh(hpX - 0.5f, hueY - 0.5f, 4.0f, 4.0f).radius(2.0f).color(0xFFFFFFFF));
+            ctx.drawRectangle(Rectangle.builder().xywh(hpX + 0.5f, hueY + 0.5f, 2.0f, 2.0f).radius(1.0f).color(getValue().getRGB()));
         }
     }
 

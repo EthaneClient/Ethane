@@ -26,7 +26,6 @@ public class InterfaceModule extends Module {
    public final Property<Boolean> lowerCaseProperty = new BooleanProperty("Lower Case", false);
    public final Property<Boolean> fpsProperty = new BooleanProperty("FPS", true);
    public final Property<Boolean> bpsProperty = new BooleanProperty("BPS", true);
-   public final Property<Boolean> targetHudProperty = new BooleanProperty("Target HUD", true);
    public final Property<Color> primaryColorProperty = new ColorProperty("Primary Color", new Color(7, 236, 253));
    public final Property<Color> secondaryColorProperty = new ColorProperty("Secondary Color", new Color(0, 142, 250));
    public final MgfxFont font;
@@ -35,7 +34,7 @@ public class InterfaceModule extends Module {
       super("Interface", "Displays the client.", ModuleCategory.RENDER);
       this.addProperties(
          new Property[]{
-            this.fontTypeProperty, this.lowerCaseProperty, this.primaryColorProperty, this.secondaryColorProperty, this.fpsProperty, this.bpsProperty, this.targetHudProperty
+            this.fontTypeProperty, this.lowerCaseProperty, this.primaryColorProperty, this.secondaryColorProperty, this.fpsProperty, this.bpsProperty
          }
       );
       Ethane.getInstance().getDraggableRepository().register(new FPSDraggableElement());

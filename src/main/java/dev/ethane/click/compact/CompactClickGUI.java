@@ -17,7 +17,8 @@ import dev.ethane.feature.module.ModuleCategory;
 import dev.ethane.feature.module.defined.render.ClickGUIModule;
 import dev.ethane.feature.module.defined.render.InterfaceModule;
 import dev.ethane.utils.render.animation.Animation;
-import dev.ethane.utils.render.animation.Easing;
+import dev.ethane.utils.render.animation.DecelerateAnimation;
+import dev.ethane.utils.render.animation.Direction;
 import lombok.Getter;
 import net.minecraft.class_11908;
 import net.minecraft.class_11909;
@@ -88,7 +89,7 @@ public class CompactClickGUI extends class_437 {
     private boolean searchFocus = false;
 
     // Open/close animation (overall GUI scale-in)
-    private final Animation openAnimation = new Animation(Easing.OUT_BACK, 350L);
+    private final Animation openAnimation = new DecelerateAnimation(350, 1.0, Direction.FORWARDS);
     private boolean closing     = false;
     private boolean initialized = false;
 
@@ -125,7 +126,8 @@ public class CompactClickGUI extends class_437 {
             sidebarEntries.add(new CompactCategoryComponent(cat, this));
         }
 
-        openAnimation.process(1.0);
+        openAnimation.setDirection(Direction.FORWARDS);
+        openAnimation.jumpToEnd();
     }
 
     // ── Render ────────────────────────────────────────────────────────────────
@@ -149,16 +151,16 @@ public class CompactClickGUI extends class_437 {
     }
 
     private void renderInternal(int mouseX, int mouseY) {
-        openAnimation.process(closing ? 0.0 : 1.0);
+        openAnimation.setDirection(closing ? Direction.BACKWARDS : Direction.FORWARDS);
 
-        if (closing && (openAnimation.isFinished() || openAnimation.getValue() <= 0.01)) {
+        if (closing && (openAnimation.finished(Direction.BACKWARDS) || openAnimation.getOutput() <= 0.01)) {
             field_22787.method_1507(null);
             Ethane.getInstance().getModuleRepository().getModule(ClickGUIModule.class).setEnabled(false);
             return;
         }
 
         MgfxContext ctx = Ethane.getInstance().getRenderer().getContext();
-        float scale     = (float) openAnimation.getValue();
+        float scale     = openAnimation.getOutput().floatValue();
         if (scale <= 0f) return;
 
         if (draggingWindow) {
@@ -367,9 +369,8 @@ public class CompactClickGUI extends class_437 {
     public void exit() {
         if (!closing) {
             closing = true;
-            openAnimation.setEasing(Easing.IN_BACK);
             openAnimation.setDuration(250L);
-            openAnimation.process(0.0);
+            openAnimation.setDirection(Direction.BACKWARDS);
         }
     }
 

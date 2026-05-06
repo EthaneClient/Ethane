@@ -267,6 +267,10 @@ public class KillAuraModule extends Module {
         super.onDisable();
     }
 
+    public class_1309 getTarget() {
+        return this.target;
+    }
+
     // -----------------------------------------------------------------------
     // Enums
     // -----------------------------------------------------------------------
