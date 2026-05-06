@@ -2,7 +2,6 @@ package dev.ethane.mixin.render;
 
 import dev.ethane.Ethane;
 import dev.ethane.feature.drag.DraggableComponent;
-import dev.ethane.feature.module.defined.render.ChatModule;
 import net.minecraft.class_11909;
 import net.minecraft.class_2561;
 import net.minecraft.class_2583;
@@ -31,9 +30,7 @@ public abstract class ChatScreenMixin extends class_437 {
       cancellable = true
    )
    private void render(class_332 guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-      if (Ethane.getInstance().getModuleRepository().getModule(ChatModule.class).isEnabled()) {
-         ci.cancel();
-      }
+      // No-op: `ChatModule` is excluded from this build.
    }
 
    @Inject(
@@ -42,11 +39,7 @@ public abstract class ChatScreenMixin extends class_437 {
       cancellable = true
    )
    private void onMouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY, CallbackInfoReturnable<Boolean> cir) {
-      ChatModule chatModule = Ethane.getInstance().getModuleRepository().getModule(ChatModule.class);
-      if (chatModule.isEnabled()) {
-         chatModule.onScroll(scrollY);
-         cir.setReturnValue(true);
-      }
+      // No-op: `ChatModule` is excluded from this build.
    }
 
    @Inject(
@@ -63,12 +56,6 @@ public abstract class ChatScreenMixin extends class_437 {
          }
       }
 
-      ChatModule chatModule = Ethane.getInstance().getModuleRepository().getModule(ChatModule.class);
-      if (chatModule.isEnabled()) {
-         class_2583 style = chatModule.getStyleAt(mouseButtonEvent.comp_4798(), mouseButtonEvent.comp_4799());
-         if (style != null && this.method_75825(style, false)) {
-            cir.setReturnValue(true);
-         }
-      }
+      // No-op: `ChatModule` is excluded from this build.
    }
 }

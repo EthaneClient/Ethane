@@ -1,0 +1,8 @@
+1.21.11 Port Notes
+- Custom Ethane title screen overlay + changelog panel
+- KillAura/Scaffold/TargetHUD/ESP: in progress
+
+How to edit:
+- Edit this file: assets/dv4d-client/changelog.txt
+- Each non-empty line is shown on the title screen
+

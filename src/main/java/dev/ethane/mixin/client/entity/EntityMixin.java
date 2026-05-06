@@ -3,6 +3,7 @@ package dev.ethane.mixin.client.entity;
 import dev.ethane.Ethane;
 import dev.ethane.feature.helper.impl.player.rotation.RotationHelper;
 import dev.ethane.feature.module.defined.movement.MovementFixModule;
+import dev.ethane.utils.player.IBacktrackEntity;
 import net.minecraft.class_1297;
 import net.minecraft.class_1937;
 import net.minecraft.class_310;
@@ -14,7 +15,21 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({class_1297.class})
-public class EntityMixin {
+public abstract class EntityMixin implements IBacktrackEntity {
+   private double realPosX, realPosY, realPosZ;
+
+   @Override
+   public double getRealPosX() { return realPosX; }
+   @Override
+   public void setRealPosX(double x) { this.realPosX = x; }
+   @Override
+   public double getRealPosY() { return realPosY; }
+   @Override
+   public void setRealPosY(double y) { this.realPosY = y; }
+   @Override
+   public double getRealPosZ() { return realPosZ; }
+   @Override
+   public void setRealPosZ(double z) { this.realPosZ = z; }
    @Shadow
    private class_1937 field_6002;
 

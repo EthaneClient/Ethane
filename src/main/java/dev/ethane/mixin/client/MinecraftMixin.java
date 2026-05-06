@@ -4,6 +4,7 @@ import dev.ethane.event.EventDispatcher;
 import dev.ethane.event.defined.game.GameSwitchWorldEvent;
 import dev.ethane.event.defined.game.PreGameTickEvent;
 import dev.ethane.Ethane;
+import dev.ethane.ui.EthaneTitleScreen;
 import net.minecraft.class_310;
 import net.minecraft.class_638;
 import net.minecraft.class_2960;
@@ -46,6 +47,21 @@ public abstract class MinecraftMixin {
       }
 
       EventDispatcher.dispatch(new PreGameTickEvent());
+
+      // Custom title screen overlay (visual-only feature).
+      // We avoid hardcoding the TitleScreen class id by matching on runtime class name.
+      try {
+         class_310 client = class_310.method_1551();
+         if (client != null && client.field_1755 != null) {
+            if (!(client.field_1755 instanceof EthaneTitleScreen)) {
+               String n = client.field_1755.getClass().getName();
+               if (n != null && n.contains("TitleScreen")) {
+                  client.method_1507(new EthaneTitleScreen(client.field_1755));
+               }
+            }
+         }
+      } catch (Throwable ignored) {
+      }
    }
 
    @Inject(

@@ -18,7 +18,6 @@
     "input.MouseHandlerMixin",
     "input.CommandSuggestionsMixin",
     "client.entity.LocalPlayerMixin",
-    "client.entity.LivingEntityMixin",
     "client.multiplayer.MultiPlayerGameModeMixin",
     "client.block.WebBlockMixin"
     ,

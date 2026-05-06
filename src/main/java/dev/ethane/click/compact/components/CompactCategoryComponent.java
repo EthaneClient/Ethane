@@ -56,14 +56,14 @@ public class CompactCategoryComponent {
         int secondaryColor = ifm.secondaryColorProperty.getValue().getRGB();
 
         // Row background
-        if (hoverAnim.getValue() > 0) {
+        if (hoverAnim.getValue() > 0.01) {
+            float alpha = (float)hoverAnim.getValue();
             int rowBg = selected ? 0xFF222232 : 0xFF1A1A25;
-            int alpha = (int)(255 * hoverAnim.getValue());
-            rowBg = (rowBg & 0x00FFFFFF) | (alpha << 24);
+            
             ctx.drawRectangle(Rectangle.builder()
                     .xywh(sideX + 4, y, sideW - 8, HEIGHT)
                     .radius(RADIUS)
-                    .color(rowBg));
+                    .color(ColorUtil.applyOpacity(rowBg, alpha)));
         }
 
         // Left accent bar (animated width)

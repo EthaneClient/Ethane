@@ -5,7 +5,6 @@ import java.util.List;
 import dev.ethane.feature.module.Module;
 import dev.ethane.feature.module.ModuleCategory;
 import dev.ethane.feature.module.defined.other.disabler.modes.CubeCraftDisabler;
-import dev.ethane.feature.module.defined.other.disabler.modes.MiniBloxDisabler;
 import dev.ethane.feature.module.property.Property;
 import dev.ethane.feature.module.property.impl.mode.ModeProperty;
 import dev.ethane.feature.module.property.impl.mode.ModuleMode;
@@ -21,7 +20,9 @@ public class DisablerModule extends Module {
       boolean hasViaFabricPlus = FabricLoader.getInstance().isModLoaded("viafabricplus");
       DisablerModule.Mode[] modes;
       if (hasViaFabricPlus) {
-         modes = DisablerModule.Mode.values();
+         // ViaFabricPlus-backed modes are intentionally disabled in this workspace build;
+         // the dependency is not included by default.
+         modes = new DisablerModule.Mode[]{DisablerModule.Mode.CUBE$CRAFT};
       } else {
          modes = new DisablerModule.Mode[]{DisablerModule.Mode.CUBE$CRAFT};
       }
@@ -31,10 +32,6 @@ public class DisablerModule extends Module {
       this.cubeCraftDisabler = new CubeCraftDisabler(this);
       List<ModuleMode<DisablerModule>> moduleModes = new ArrayList<>();
       moduleModes.add(this.cubeCraftDisabler);
-      if (hasViaFabricPlus) {
-         moduleModes.add(new MiniBloxDisabler(this));
-      }
-
       this.addModes(this.modeProperty, moduleModes.toArray(new ModuleMode[0]));
    }
 

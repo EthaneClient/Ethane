@@ -22,6 +22,10 @@ import dev.ethane.feature.module.defined.combat.criticals.CriticalsModule;
 import dev.ethane.feature.module.defined.combat.velocity.VelocityModule;
 import dev.ethane.feature.module.defined.movement.FastStopModule;
 import dev.ethane.feature.module.defined.movement.MovementFixModule;
+import dev.ethane.feature.module.defined.movement.KeepSprintModule;
+import dev.ethane.feature.module.defined.movement.NoJumpDelayModule;
+import dev.ethane.feature.module.defined.movement.SneakModule;
+import dev.ethane.feature.module.defined.movement.VClipModule;
 import dev.ethane.feature.module.defined.movement.SprintModule;
 import dev.ethane.feature.module.defined.movement.flight.FlightModule;
 import dev.ethane.feature.module.defined.movement.noSlow.NoSlowModule;
@@ -29,12 +33,18 @@ import dev.ethane.feature.module.defined.movement.noWeb.NoWebModule;
 import dev.ethane.feature.module.defined.movement.speed.SpeedModule;
 import dev.ethane.feature.module.defined.other.AntiCheatSnifferModule;
 import dev.ethane.feature.module.defined.other.CrystalOptimizerModule;
+import dev.ethane.feature.module.defined.combat.ReachModule;
+import dev.ethane.feature.module.defined.player.AntiFireballModule;
+import dev.ethane.feature.module.defined.player.BedNukerModule;
+import dev.ethane.feature.module.defined.player.DisablerModule;
+import dev.ethane.feature.module.defined.player.BlinkModule;
+import dev.ethane.feature.module.defined.player.ChestStealerModule;
+import dev.ethane.feature.module.defined.player.InventoryManagerModule;
+import dev.ethane.feature.module.defined.player.MileyCyrusModule;
+import dev.ethane.feature.module.defined.player.TimerModule;
 import dev.ethane.feature.module.defined.player.NoFallModule;
 import dev.ethane.feature.module.defined.render.AnimationsModule;
-import dev.ethane.feature.module.defined.render.ArrayListModule;
-import dev.ethane.feature.module.defined.render.CameraClipModule;
-import dev.ethane.feature.module.defined.render.ClickGUIModule;
-import dev.ethane.feature.module.defined.render.InterfaceModule;
+import dev.ethane.feature.module.defined.render.*;
 import dev.ethane.feature.module.repository.ModuleRepository;
 import dev.ethane.utils.data.SaveUtil;
 import lombok.Generated;
@@ -77,17 +87,34 @@ public class Ethane {
                     new VelocityModule(),
                     new AutoShieldBreakModule(),
                     new SuperKnockbackModule(),
+                    new ReachModule(),
                     new NoFallModule(),
+                    new AntiFireballModule(),
+                    new BedNukerModule(),
+                    new DisablerModule(),
+                    new ChestStealerModule(),
+                    new InventoryManagerModule(),
+                    new MileyCyrusModule(),
+                    new BlinkModule(),
+                    new TimerModule(),
                     new SprintModule(),
                     new FastStopModule(),
                     new NoWebModule(),
                     new NoSlowModule(),
                     new SpeedModule(),
                     new FlightModule(),
+                    new SneakModule(),
+                    new VClipModule(),
+                    new NoJumpDelayModule(),
+                    new KeepSprintModule(),
                     new MovementFixModule(),
                     new ArrayListModule(),
                     new CameraClipModule(),
                     new AnimationsModule(),
+                    new ChatFixerModule(),
+                    new NoRenderModule(),
+                    new ScoreboardModule(),
+                    new NoFOVModule(),
                     new ClickGUIModule(),
                     new InterfaceModule(),
                     new AntiCheatSnifferModule(),

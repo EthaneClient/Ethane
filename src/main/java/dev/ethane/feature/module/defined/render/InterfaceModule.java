@@ -26,6 +26,7 @@ public class InterfaceModule extends Module {
    public final Property<Boolean> lowerCaseProperty = new BooleanProperty("Lower Case", false);
    public final Property<Boolean> fpsProperty = new BooleanProperty("FPS", true);
    public final Property<Boolean> bpsProperty = new BooleanProperty("BPS", true);
+   public final Property<Boolean> targetHudProperty = new BooleanProperty("Target HUD", true);
    public final Property<Color> primaryColorProperty = new ColorProperty("Primary Color", new Color(7, 236, 253));
    public final Property<Color> secondaryColorProperty = new ColorProperty("Secondary Color", new Color(0, 142, 250));
    public final MgfxFont font;
@@ -34,7 +35,7 @@ public class InterfaceModule extends Module {
       super("Interface", "Displays the client.", ModuleCategory.RENDER);
       this.addProperties(
          new Property[]{
-            this.fontTypeProperty, this.lowerCaseProperty, this.primaryColorProperty, this.secondaryColorProperty, this.fpsProperty, this.bpsProperty
+            this.fontTypeProperty, this.lowerCaseProperty, this.primaryColorProperty, this.secondaryColorProperty, this.fpsProperty, this.bpsProperty, this.targetHudProperty
          }
       );
       Ethane.getInstance().getDraggableRepository().register(new FPSDraggableElement());
@@ -57,7 +58,8 @@ public class InterfaceModule extends Module {
 
          for (DraggableComponent draggable : Ethane.getInstance().getDraggableRepository().getDraggables()) {
             if ((!(draggable instanceof FPSDraggableElement) || this.fpsProperty.getValue())
-               && (!(draggable instanceof BPSDraggableElement) || this.bpsProperty.getValue())) {
+               && (!(draggable instanceof BPSDraggableElement) || this.bpsProperty.getValue())
+               ) {
                draggable.render(event.getGraphics(), (int)mouseX, (int)mouseY, event.getDelta());
             }
          }
@@ -108,7 +110,8 @@ public class InterfaceModule extends Module {
       if (!this.mc.field_1690.field_1842) {
          for (DraggableComponent draggable : Ethane.getInstance().getDraggableRepository().getDraggables()) {
             if ((!(draggable instanceof FPSDraggableElement) || this.fpsProperty.getValue())
-               && (!(draggable instanceof BPSDraggableElement) || this.bpsProperty.getValue())) {
+               && (!(draggable instanceof BPSDraggableElement) || this.bpsProperty.getValue())
+               ) {
                draggable.renderBloom(event.getGraphics(), event.getDelta());
             }
          }

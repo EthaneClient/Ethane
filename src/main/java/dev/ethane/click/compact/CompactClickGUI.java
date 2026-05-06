@@ -132,17 +132,26 @@ public class CompactClickGUI extends class_437 {
     @Override
     public void method_25394(@NonNull class_332 guiGraphics, int mouseX, int mouseY, float delta) {
         if (!initialized || sidebarEntries.isEmpty()) method_25426();
+        
+        // Ensure we don't process tooltips if we're just drawing for bloom
+        if (!ClickGUIModule.drawingBloom) {
+            // Placeholder for future tooltip clearing if needed
+        }
+
         MgfxQueueRenderer.request(() -> renderInternal(mouseX, mouseY));
+        MgfxQueueRenderer.flush();
     }
 
     @Override
     public void method_25420(@NonNull class_332 guiGraphics, int i, int j, float f) {
+        // Dim the background
+        guiGraphics.method_25294(0, 0, field_22789, field_22790, 0x70000000);
     }
 
     private void renderInternal(int mouseX, int mouseY) {
         openAnimation.process(closing ? 0.0 : 1.0);
 
-        if (closing && openAnimation.isFinished()) {
+        if (closing && (openAnimation.isFinished() || openAnimation.getValue() <= 0.01)) {
             field_22787.method_1507(null);
             Ethane.getInstance().getModuleRepository().getModule(ClickGUIModule.class).setEnabled(false);
             return;
@@ -167,15 +176,22 @@ public class CompactClickGUI extends class_437 {
         ctx.scale(scale);
         ctx.translate(-(guiX + GUI_W / 2f) * gs, -(guiY + GUI_H / 2f) * gs);
 
-        // Outer glow — 3 expanding rings
+        // Outer glow / Shadow
         int primaryRgb = getPrimaryRgb();
-        int glowAlpha  = (int) (30 * scale);
+        int glowAlpha  = (int) (40 * scale);
         int glowColor  = (glowAlpha << 24) | (primaryRgb & 0x00FFFFFF);
-        for (int ring = 3; ring >= 1; ring--) {
-            float off = ring * 1.3f;
+        
+        // Soft drop shadow
+        ctx.drawRectangle(Rectangle.builder()
+                .xywh(guiX + 4, guiY + 4, GUI_W, GUI_H)
+                .radius(10f)
+                .color(0x80000000));
+
+        for (int ring = 4; ring >= 1; ring--) {
+            float off = ring * 1.5f;
             ctx.drawRectangle(Rectangle.builder()
                     .xywh(guiX - off, guiY - off, GUI_W + off * 2, GUI_H + off * 2)
-                    .radius(10f + ring)
+                    .radius(9f + ring)
                     .color(glowColor));
         }
 
@@ -198,7 +214,7 @@ public class CompactClickGUI extends class_437 {
         ctx.drawRectangle(Rectangle.builder()
                 .xywh(x, y, GUI_W, HEADER_H)
                 .radius(9f, 9f, 0f, 0f)
-                .color(0xFF101010));
+                .paint(MgfxPaint.builder().verticalGradient(0xFF151515, 0xFF101010)));
 
         ctx.drawRectangle(Rectangle.builder()
                 .xywh(x, y + HEADER_H - 0.5f, GUI_W, 0.5f)

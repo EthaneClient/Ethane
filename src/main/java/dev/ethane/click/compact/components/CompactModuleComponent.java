@@ -78,8 +78,15 @@ public class CompactModuleComponent extends Component {
 
         // ── Background ────────────────────────────────────────────────────────
         int bgColor = module.isEnabled()
-                ? hovered ? 0xFF242434 : CompactClickGUI.BG_MOD_ON
+                ? hovered ? 0xFF2A2A3A : CompactClickGUI.BG_MOD_ON
                 :  hovered ? CompactClickGUI.BG_MOD_HOV : CompactClickGUI.BG_MOD;
+        
+        // Add subtle border
+        ctx.drawRectangle(Rectangle.builder()
+                .xywh(x - 0.5f, y - 0.5f, width + 1f, height + 1f)
+                .radius(5.5f, 5.5f, rowRB + 0.5f, rowRB + 0.5f)
+                .color(CompactClickGUI.BORDER_COL));
+
         ctx.drawRectangle(Rectangle.builder()
                 .xywh(x, y, width, height)
                 .radius(5f, 5f, rowRB, rowRB)
@@ -97,13 +104,20 @@ public class CompactModuleComponent extends Component {
         }
 
         // ── Left accent bar ───────────────────────────────────────────────────
-        if (toggleAnim.getValue() > 0) {
-            int barAlpha = (int)(255 * toggleAnim.getValue());
-            int barColor = (ColorUtil.getWaveColor(primaryColor, secondaryColor, y) & 0x00FFFFFF) | (barAlpha << 24);
+        if (toggleAnim.getValue() > 0.01) {
+            float barAlpha = (float)toggleAnim.getValue();
+            int barColor = ColorUtil.getWaveColor(primaryColor, secondaryColor, y);
+            
+            // Glow behind the bar
             ctx.drawRectangle(Rectangle.builder()
                     .xywh(x + 1f, y + 4f, 2.5f, height - 8f)
                     .radius(1.5f)
-                    .color(barColor));
+                    .color(ColorUtil.applyOpacity(barColor, barAlpha * 0.4f)));
+
+            ctx.drawRectangle(Rectangle.builder()
+                    .xywh(x + 1f, y + 4f, 2.5f, height - 8f)
+                    .radius(1.5f)
+                    .color(ColorUtil.applyOpacity(barColor, barAlpha)));
         }
 
         // ── Module name ───────────────────────────────────────────────────────
