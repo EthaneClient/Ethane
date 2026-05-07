@@ -37,33 +37,23 @@ import dev.ethane.feature.module.defined.other.disabler.DisablerModule;
 import dev.ethane.feature.module.defined.player.AntiFireballModule;
 import dev.ethane.feature.module.defined.player.BedNukerModule;
 import dev.ethane.feature.module.defined.player.BlinkModule;
-import dev.ethane.feature.module.defined.player.ChestStealerModule;
 import dev.ethane.feature.module.defined.player.InventoryManagerModule;
 import dev.ethane.feature.module.defined.player.NoFallModule;
 import dev.ethane.feature.module.defined.render.AnimationsModule;
 import dev.ethane.feature.module.defined.render.TargetHUDModule;
-import dev.ethane.feature.module.defined.player.BedNukerModule;
 import dev.ethane.feature.module.defined.combat.KillAuraModule;
-import dev.ethane.feature.module.defined.combat.WTapModule;
-import dev.ethane.feature.module.defined.movement.AntiWebModule;
 import dev.ethane.feature.module.defined.movement.InventoryMoveModule;
-import dev.ethane.feature.module.defined.player.AutoGGModule;
-import dev.ethane.feature.module.defined.render.BedESPModule;
 import dev.ethane.feature.module.defined.render.TrailModule;
-import dev.ethane.feature.module.defined.render.XrayModule;
 import dev.ethane.feature.module.defined.render.FullbrightModule;
-import dev.ethane.feature.module.defined.render.NametagsModule;
 import dev.ethane.feature.module.defined.player.AntiAimModule;
 import dev.ethane.feature.module.defined.combat.AutoPotModule;
 import dev.ethane.feature.module.defined.combat.BacktrackModule;
 import dev.ethane.feature.module.defined.combat.FakeLagModule;
 import dev.ethane.feature.module.defined.combat.TickBaseModule;
 import dev.ethane.feature.module.defined.movement.SpidermanModule;
-import dev.ethane.feature.module.defined.player.AntiVoidModule;
 import dev.ethane.feature.module.defined.player.AutoToolModule;
 import dev.ethane.feature.module.defined.player.FastPlaceModule;
 import dev.ethane.feature.module.defined.player.NoClipModule;
-import dev.ethane.feature.module.defined.render.KillEffectModule;
 import dev.ethane.feature.module.defined.render.ZoomModule;
 import dev.ethane.feature.module.defined.render.*;
 import dev.ethane.feature.module.defined.combat.AutoSoupModule;
@@ -117,7 +107,6 @@ public class Ethane {
                     new AntiFireballModule(),
                     new BedNukerModule(),
                     new DisablerModule(),
-                    new ChestStealerModule(),
                     new InventoryManagerModule(),
                     new BlinkModule(),
                     new SprintModule(),
@@ -141,28 +130,19 @@ public class Ethane {
                     new TargetHUDModule(),
                     new ScaffoldModule(),
                     new ESPModule(),
-                    new BedESPModule(),
-                    new BedNukerModule(),
                     new TrailModule(),
-                    new XrayModule(),
                     new KillAuraModule(),
                     new InventoryMoveModule(),
-                    new AntiWebModule(),
-                    new WTapModule(),
-                    new AutoGGModule(),
                     new FullbrightModule(),
-                    new NametagsModule(),
                     new AntiAimModule(),
                     new AutoPotModule(),
                     new BacktrackModule(),
                     new FakeLagModule(),
                     new TickBaseModule(),
                     new SpidermanModule(),
-                    new AntiVoidModule(),
                     new AutoToolModule(),
                     new FastPlaceModule(),
                     new NoClipModule(),
-                    new KillEffectModule(),
                     new ZoomModule(),
                     new AntiCheatSnifferModule(),
                     new CrystalOptimizerModule(),
