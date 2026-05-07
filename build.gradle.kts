@@ -106,37 +106,7 @@ sourceSets {
             // Temporarily exclude modules with unresolved 1.21.11 port issues.
             //
             // This is currently the fastest way to get the client to *start without compile errors*.
-            exclude("dev/ethane/feature/module/defined/combat/AutoPotModule.java")
-            exclude("dev/ethane/feature/module/defined/combat/AutoSoupModule.java")
-            exclude("dev/ethane/feature/module/defined/combat/BacktrackModule.java")
-
-            // Client-start blockers (compile errors detected in runClient log).
-            exclude("dev/ethane/feature/module/defined/combat/KillAuraModule.java")
-            exclude("dev/ethane/feature/module/defined/combat/TickBaseModule.java")
-            exclude("dev/ethane/feature/module/defined/combat/WTapModule.java")
-            exclude("dev/ethane/feature/module/defined/movement/AntiWebModule.java")
-            exclude("dev/ethane/feature/module/defined/movement/InventoryMoveModule.java")
-            exclude("dev/ethane/feature/module/defined/movement/ScaffoldModule.java")
-            exclude("dev/ethane/feature/module/defined/player/AntiAimModule.java")
-            exclude("dev/ethane/feature/module/defined/player/AutoGGModule.java")
-            exclude("dev/ethane/feature/module/defined/render/BedESPModule.java")
-            exclude("dev/ethane/feature/module/defined/render/ESPModule.java")
-            exclude("dev/ethane/feature/module/defined/render/FullbrightModule.java")
-            exclude("dev/ethane/feature/module/defined/render/NametagsModule.java")
-            exclude("dev/ethane/feature/module/defined/render/TrailModule.java")
-            exclude("dev/ethane/feature/module/defined/render/XrayModule.java")
-
-            // Additional client-start blockers (compile errors found via compileJava log).
-            exclude("dev/ethane/feature/module/defined/combat/FakeLagModule.java")
-            exclude("dev/ethane/feature/module/defined/movement/SpidermanModule.java")
-            exclude("dev/ethane/feature/module/defined/other/AntiLogBypassModule.java")
-            exclude("dev/ethane/feature/module/defined/player/AntiVoidModule.java")
-            exclude("dev/ethane/feature/module/defined/player/AutoToolModule.java")
-            exclude("dev/ethane/feature/module/defined/player/FastPlaceModule.java")
-            exclude("dev/ethane/feature/module/defined/player/NoClipModule.java")
-            exclude("dev/ethane/feature/module/defined/render/ChatModule.java")
-            exclude("dev/ethane/feature/module/defined/render/KillEffectModule.java")
-            exclude("dev/ethane/feature/module/defined/render/ZoomModule.java")
+            // All modules ported and included.
 
             // These mixin classes are not listed in `ethane.mixins.json`, so excluding
             // them is safe and reduces compilation blockers.

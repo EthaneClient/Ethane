@@ -8,7 +8,7 @@ import dev.ethane.feature.module.property.Property;
 import dev.ethane.feature.module.property.impl.BooleanProperty;
 import net.minecraft.class_2338;
 import net.minecraft.class_2680;
-import net.minecraft.class_2846; // PlayerDiggingS2CPacket
+import net.minecraft.class_2846; // PlayerActionC2SPacket
 import net.minecraft.class_1799;
 
 public class AutoToolModule extends Module {
@@ -31,13 +31,13 @@ public class AutoToolModule extends Module {
             class_2338 pos = p.method_12362();
             class_2680 state = this.mc.field_1687.method_8320(pos);
             int bestSlot = this.findBestSlot(state);
-            if (bestSlot != -1 && bestSlot != this.mc.field_1724.method_31548().field_7545) {
-               this.lastSlot = this.mc.field_1724.method_31548().field_7545;
-               this.mc.field_1724.method_31548().field_7545 = bestSlot;
+            if (bestSlot != -1 && bestSlot != this.mc.field_1724.method_31548().method_67532()) {
+               this.lastSlot = this.mc.field_1724.method_31548().method_67532();
+               this.mc.field_1724.method_31548().method_61496(bestSlot);
             }
-         } else if (p.method_12363() == class_2846.class_2847.field_12973 || p.method_12363() == class_2846.class_2847.field_12971) { // STOP or ABORT
+         } else if (p.method_12363() == class_2846.class_2847.field_12970 || p.method_12363() == class_2846.class_2847.field_12969) { // STOP_DESTROY_BLOCK or ABORT_DESTROY_BLOCK
             if (this.lastSlot != -1) {
-               this.mc.field_1724.method_31548().field_7545 = this.lastSlot;
+               this.mc.field_1724.method_31548().method_61496(this.lastSlot);
                this.lastSlot = -1;
             }
          }

@@ -10,8 +10,7 @@ public class ZoomModule extends Module {
     private final Property<Double> zoomFov = new NumberProperty("Zoom FOV", 30.0, 1.0, 179.0, 1.0);
     private final Property<Boolean> smoothLook = new BooleanProperty("Smooth Look", true);
 
-    private double oldFov = 70.0;
-    private boolean oldSmooth = false;
+    private int oldFov = 70;
 
     public ZoomModule() {
         super("Zoom", "Zoom in on things.", ModuleCategory.RENDER);
@@ -21,9 +20,8 @@ public class ZoomModule extends Module {
     @Override
     protected void onEnable() {
         if (mc.field_1690 != null) {
-            oldFov = mc.field_1690.method_31044().getValue();
-            mc.field_1690.method_31044().setValue(zoomFov.getValue());
-            // Smooth look logic would go here
+            oldFov = (Integer) mc.field_1690.method_41808().method_41753();
+            mc.field_1690.method_41808().method_41748(zoomFov.getValue().intValue());
         }
         super.onEnable();
     }
@@ -31,7 +29,7 @@ public class ZoomModule extends Module {
     @Override
     protected void onDisable() {
         if (mc.field_1690 != null) {
-            mc.field_1690.method_31044().setValue(oldFov);
+            mc.field_1690.method_41808().method_41748(oldFov);
         }
         super.onDisable();
     }

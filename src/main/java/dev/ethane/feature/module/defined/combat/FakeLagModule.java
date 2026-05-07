@@ -54,7 +54,7 @@ public class FakeLagModule extends Module {
       if (this.heldPackets.isEmpty()) return;
       synchronized (this.heldPackets) {
          for (class_2596<?> p : this.heldPackets) {
-            this.mc.method_1562().method_52787(p);
+            this.mc.method_1562().method_48296().method_10743(p);
          }
          this.heldPackets.clear();
       }

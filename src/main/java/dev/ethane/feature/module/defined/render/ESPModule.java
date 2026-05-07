@@ -12,6 +12,7 @@ import net.minecraft.class_1309;
 import net.minecraft.class_1297;
 import net.minecraft.class_243;
 import net.minecraft.class_4587;
+import dev.ethane.mixin.accessor.CameraAccessor;
 
 import java.awt.Color;
 
@@ -30,8 +31,8 @@ public class ESPModule extends Module {
     private void onRender3D(Render3DEvent event) {
         if (mc.field_1687 == null) return;
 
-        class_4587 matrices = event.getMatrixStack();
-        class_243 cameraPos = mc.field_1773.method_19418().method_19326();
+        class_4587 matrices = event.getPoseStack();
+        class_243 cameraPos = ((CameraAccessor) mc.field_1773.method_19418()).getPos();
 
         for (class_1297 entity : mc.field_1687.method_18112()) {
             if (entity instanceof class_1309 && entity != mc.field_1724) {

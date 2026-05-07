@@ -17,8 +17,8 @@ public class FullbrightModule extends Module {
     @Override
     protected void onEnable() {
         if (mc.field_1690 != null) {
-            oldGamma = mc.field_1690.method_31044().getValue();
-            mc.field_1690.method_31044().setValue(gamma.getValue());
+            oldGamma = (Double) mc.field_1690.method_42473().method_41753();
+            mc.field_1690.method_42473().method_41748(gamma.getValue());
         }
         super.onEnable();
     }
@@ -26,7 +26,7 @@ public class FullbrightModule extends Module {
     @Override
     protected void onDisable() {
         if (mc.field_1690 != null) {
-            mc.field_1690.method_31044().setValue(oldGamma);
+            mc.field_1690.method_42473().method_41748(oldGamma);
         }
         super.onDisable();
     }

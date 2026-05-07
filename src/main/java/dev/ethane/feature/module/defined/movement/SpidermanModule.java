@@ -31,14 +31,14 @@ public class SpidermanModule extends Module {
 
       this.ticksSincePlace++;
       boolean onGround = this.mc.field_1724.method_24828();
-      boolean collided = this.mc.field_1724.field_5992; // horizontalCollision
+      boolean collided = this.mc.field_1724.field_5976; // horizontalCollision
       boolean justLanded = onGround && !this.wasOnGround;
 
       if (collided && justLanded && this.ticksSincePlace >= this.climbDelay.getValue().intValue()) {
          int slot = this.findBlockSlot();
          if (slot != -1) {
-            int prevSlot = this.mc.field_1724.method_31548().field_7545; // inventory.selectedSlot
-            this.mc.field_1724.method_31548().field_7545 = slot;
+            int prevSlot = this.mc.field_1724.method_31548().method_67532(); // inventory.selectedSlot
+            this.mc.field_1724.method_31548().method_61496(slot);
 
             class_2338 pos = this.mc.field_1724.method_24515().method_10095();
             class_3965 hitResult = new class_3965(new class_243(pos.method_10263() + 0.5, pos.method_10264() + 1.0, pos.method_10260() + 0.5), class_2350.field_11036, pos, false);
@@ -46,7 +46,7 @@ public class SpidermanModule extends Module {
             this.mc.field_1761.method_2896(this.mc.field_1724, class_1268.field_5808, hitResult);
             this.mc.field_1724.method_6104(class_1268.field_5808);
 
-            this.mc.field_1724.method_31548().field_7545 = prevSlot;
+            this.mc.field_1724.method_31548().method_61496(prevSlot);
             this.mc.field_1724.method_18800(this.mc.field_1724.method_18798().field_1352, this.jumpMotion.getValue(), this.mc.field_1724.method_18798().field_1350);
 
             this.ticksSincePlace = -(int) (Math.random() * 2);

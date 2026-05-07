@@ -5,18 +5,16 @@ import dev.ethane.event.subscriber.Subscribe;
 import dev.ethane.feature.module.Module;
 import dev.ethane.feature.module.ModuleCategory;
 import dev.ethane.feature.module.property.Property;
-import dev.ethane.feature.module.property.impl.EnumProperty;
+import dev.ethane.feature.module.property.impl.mode.ModeProperty;
 import net.minecraft.class_1309;
 import net.minecraft.class_1297;
-import net.minecraft.class_2394;
-import net.minecraft.class_2396;
-import net.minecraft.class_1533;
+import net.minecraft.class_1538; // LightningEntity
 
 import java.util.HashSet;
 import java.util.Set;
 
 public class KillEffectModule extends Module {
-    public final Property<Effect> effect = new EnumProperty<>("Effect", Effect.LIGHTNING);
+    public final ModeProperty<Effect> effect = new ModeProperty<>("Effect", this, Effect.LIGHTNING);
     private final Set<Integer> killedEntities = new HashSet<>();
 
     public KillEffectModule() {
@@ -41,7 +39,9 @@ public class KillEffectModule extends Module {
 
     private void playEffect(class_1297 entity) {
         if (effect.getValue() == Effect.LIGHTNING) {
-            class_1533 lightning = new class_1533(mc.field_1687, entity.method_23317(), entity.method_23318(), entity.method_23321());
+            class_1538 lightning = new class_1538(net.minecraft.class_1299.field_6144, mc.field_1687); // LIGHTNING_BOLT
+            lightning.method_5859(entity.method_23317(), entity.method_23318(), entity.method_23321());
+            lightning.method_29498(true); // setCosmetic
             mc.field_1687.method_8398(lightning);
         }
     }

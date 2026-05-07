@@ -20,6 +20,8 @@ import net.minecraft.class_746;
 import net.minecraft.class_267;
 import net.minecraft.class_268;
 import net.minecraft.class_269;
+import net.minecraft.class_2383; // HorizontalFacingBlock
+import dev.ethane.mixin.accessor.CameraAccessor;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -49,9 +51,9 @@ public class BedESPModule extends Module {
                     class_2680 state = mc.field_1687.method_8320(pos);
 
                     if (state.method_26204() instanceof class_2244) {
-                        if (state.method_11654(class_2244.field_9968) != class_2735.field_12439) continue;
+                        if (!state.method_11654(class_2244.field_9967).name().equals("HEAD")) continue;
 
-                        class_2350 facing = state.method_11654(class_2244.field_9967);
+                        class_2350 facing = state.method_11654(class_2383.field_11177);
                         Color drawColor = color.getValue();
 
                         if (teamColor.getValue()) {
@@ -69,7 +71,8 @@ public class BedESPModule extends Module {
                         double maxY = 0.5625;
                         double maxZ = 1.0 + Math.abs(facing.method_10165());
 
-                        Render3DUtil.drawBox(event.getMatrixStack(), minX, minY, minZ, maxX, maxY, maxZ, drawColor);
+                        class_243 cameraPos = ((CameraAccessor) mc.field_1773.method_19418()).getPos();
+                        Render3DUtil.drawBox(event.getPoseStack(), minX - cameraPos.field_1352, minY - cameraPos.field_1351, minZ - cameraPos.field_1350, (minX + maxX) - cameraPos.field_1352, (minY + maxY) - cameraPos.field_1351, (minZ + maxZ) - cameraPos.field_1350, drawColor);
                     }
                 }
             }
@@ -78,7 +81,7 @@ public class BedESPModule extends Module {
 
     private class_124 getBedTeamColor(class_2338 pos) {
         if (mc.field_1687 == null) return null;
-        class_269 board = mc.field_1687.method_8484();
+        class_269 board = mc.field_1687.method_8428();
         if (board == null) return null;
 
         class_746 self = mc.field_1724;

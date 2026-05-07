@@ -331,7 +331,7 @@ public class AuraModule extends Module {
          if (this.swingProperty.getValue()) {
             this.mc.field_1724.method_6104(class_1268.field_5808);
          } else {
-            this.mc.field_1724.field_3944.method_52787(new class_2879(class_1268.field_5808));
+            this.mc.method_1562().method_48296().method_10743(new class_2879(class_1268.field_5808));
          }
       } else {
          ((LocalPlayerExtension)this.mc.field_1724).ethane$swingClient(class_1268.field_5808);

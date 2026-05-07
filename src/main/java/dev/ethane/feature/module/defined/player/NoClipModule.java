@@ -13,14 +13,14 @@ public class NoClipModule extends Module {
    @Subscribe
    private void onTick(PreGameTickEvent event) {
       if (this.mc.field_1724 != null) {
-         this.mc.field_1724.field_6014 = true; // noClip
+         this.mc.field_1724.field_5960 = true; // noClip
       }
    }
 
    @Override
    protected void onDisable() {
       if (this.mc.field_1724 != null) {
-         this.mc.field_1724.field_6014 = false;
+         this.mc.field_1724.field_5960 = false;
       }
       super.onDisable();
    }

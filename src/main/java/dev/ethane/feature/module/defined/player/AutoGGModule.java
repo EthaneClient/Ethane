@@ -40,7 +40,7 @@ public class AutoGGModule extends Module {
          
          for (String regex : REGEX) {
             if (content.matches(regex)) {
-               this.mc.field_1724.method_3142("gg"); // sendChatMessage
+               this.mc.method_1562().method_45729("gg"); // sendChatMessage
                break;
             }
          }

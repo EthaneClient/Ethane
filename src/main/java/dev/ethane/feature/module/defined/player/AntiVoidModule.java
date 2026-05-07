@@ -26,7 +26,7 @@ public class AntiVoidModule extends Module {
       if (this.mc.field_1724.field_6017 > this.distance.getValue() && !this.isBlockUnder()) {
          switch (this.mode.getValue()) {
             case PACKET:
-               this.mc.method_1562().method_52787(new class_2828.class_2829(this.mc.field_1724.method_23317(), this.mc.field_1724.method_23318(), this.mc.field_1724.method_23321(), true));
+               this.mc.method_1562().method_48296().method_10743(new class_2828.class_2829(this.mc.field_1724.method_23317(), this.mc.field_1724.method_23318(), this.mc.field_1724.method_23321(), true));
                break;
             case POSITION:
                this.mc.field_1724.method_5859(this.mc.field_1724.method_23317(), this.mc.field_1724.method_23318() + this.mc.field_1724.field_6017, this.mc.field_1724.method_23321());

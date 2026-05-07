@@ -9,9 +9,9 @@ import dev.ethane.feature.module.property.impl.BooleanProperty;
 import dev.ethane.feature.module.property.impl.NumberProperty;
 import net.minecraft.class_1268;
 import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_1822;
 import net.minecraft.class_2868;
+import net.minecraft.class_7923; // Registries
+
 
 public class AutoSoupModule extends Module {
    private final Property<Double> health = new NumberProperty("Health", 13.0, 1.0, 20.0, 1.0);
@@ -26,35 +26,38 @@ public class AutoSoupModule extends Module {
 
    @Subscribe
    private void onTick(PreGameTickEvent event) {
-      if (this.mc.field_1724 != null && this.mc.field_1687 != null) {
-         if (this.mc.field_1755 == null) {
-            if (this.clicked) {
-               if (this.dropBowl.getValue() && this.mc.field_1724.method_6047().method_7909() == class_1802.field_8180) {
+      if (this.mc.field_1724 == null || this.mc.field_1687 == null) return;
+
+      if (this.mc.field_1755 == null) {
+         if (this.clicked) {
+            if (this.dropBowl.getValue()) {
+               String itemId = class_7923.field_41178.method_10221(this.mc.field_1724.method_6047().method_7909()).toString();
+               if (itemId.equals("minecraft:bowl")) {
                   this.mc.field_1724.method_7290(true);
                }
-
-               if (this.previousSlot != -1) {
-                  this.mc.field_1724.method_31548().field_7545 = this.previousSlot;
-                  this.mc.method_1562().method_52787(new class_2868(this.previousSlot));
-                  this.previousSlot = -1;
-               }
-
-               this.clicked = false;
             }
 
-            int slot = this.getSoup();
-            if (slot != -1 && (double)this.mc.field_1724.method_6032() <= this.health.getValue() && !this.clicked) {
-               if (this.mc.field_1724.method_31548().field_7545 == slot) {
-                  this.mc.field_1761.method_2919(this.mc.field_1724, class_1268.field_5808);
-                  this.clicked = true;
-               } else {
-                  if (this.previousSlot == -1) {
-                     this.previousSlot = this.mc.field_1724.method_31548().field_7545;
-                  }
+            if (this.previousSlot != -1) {
+               this.mc.field_1724.method_31548().method_61496(this.previousSlot);
+               this.mc.method_1562().method_48296().method_10743(new class_2868(this.previousSlot));
+               this.previousSlot = -1;
+            }
 
-                  this.mc.field_1724.method_31548().field_7545 = slot;
-                  this.mc.method_1562().method_52787(new class_2868(slot));
+            this.clicked = false;
+         }
+
+         int slot = this.getSoup();
+         if (slot != -1 && (double)this.mc.field_1724.method_6032() <= this.health.getValue() && !this.clicked) {
+            if (this.mc.field_1724.method_31548().method_67532() == slot) {
+               this.mc.field_1761.method_2919(this.mc.field_1724, class_1268.field_5808);
+               this.clicked = true;
+            } else {
+               if (this.previousSlot == -1) {
+                  this.previousSlot = this.mc.field_1724.method_31548().method_67532();
                }
+
+               this.mc.field_1724.method_31548().method_61496(slot);
+               this.mc.method_1562().method_48296().method_10743(new class_2868(slot));
             }
          }
       }
@@ -63,8 +66,11 @@ public class AutoSoupModule extends Module {
    private int getSoup() {
       for(int i = 0; i < 9; ++i) {
          class_1799 stack = this.mc.field_1724.method_31548().method_5438(i);
-         if (!stack.method_7960() && stack.method_7909() instanceof class_1822) {
-            return i;
+         if (!stack.method_7960()) {
+            String itemId = class_7923.field_41178.method_10221(stack.method_7909()).toString();
+            if (itemId.equals("minecraft:mushroom_stew") || itemId.equals("minecraft:suspicious_stew") || itemId.equals("minecraft:rabbit_stew")) {
+               return i;
+            }
          }
       }
 

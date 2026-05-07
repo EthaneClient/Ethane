@@ -35,7 +35,7 @@ public class TickBaseModule extends Module {
             return;
          }
 
-         TimerHelper.getInstance().setTimer(this.currentTimer);
+         TimerHelper.getInstance().set(this.currentTimer);
          this.balancing = true;
          return;
       }
@@ -47,12 +47,12 @@ public class TickBaseModule extends Module {
       if (distance > this.targetRange.getValue() && distance <= this.targetRange.getValue() + 3.0) {
          this.remainingBalance = this.maxTicks.getValue().intValue();
          this.currentTimer = 1.0F / this.remainingBalance;
-         TimerHelper.getInstance().setTimer(this.currentTimer);
+         TimerHelper.getInstance().set(this.currentTimer);
       }
    }
 
    private void reset() {
-      TimerHelper.getInstance().setTimer(1.0F);
+      TimerHelper.getInstance().set(1.0F);
       this.currentTimer = 1.0F;
       this.remainingBalance = 0;
       this.balancing = false;

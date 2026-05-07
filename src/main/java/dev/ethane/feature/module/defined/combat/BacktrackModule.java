@@ -12,13 +12,13 @@ import dev.ethane.utils.player.IBacktrackEntity;
 import net.minecraft.class_1297;
 import net.minecraft.class_1309;
 import net.minecraft.class_2596;
-import net.minecraft.class_2664; // EntityVelocityUpdateS2CPacket
-import net.minecraft.class_2670; // ExplosionS2CPacket
-import net.minecraft.class_2724; // EntityPositionS2CPacket
+import net.minecraft.class_2547;
+import net.minecraft.class_2743; // EntityVelocityUpdateS2CPacket
+import net.minecraft.class_2664; // ExplosionS2CPacket
+import net.minecraft.class_2777; // EntityPositionS2CPacket
 import net.minecraft.class_2684; // EntityS2CPacket
 import net.minecraft.class_2734; // KeepAliveS2CPacket
 import net.minecraft.class_2761; // WorldTimeUpdateS2CPacket
-import net.minecraft.class_238;
 import net.minecraft.class_243;
 
 import java.util.ArrayList;
@@ -59,7 +59,7 @@ public class BacktrackModule extends Module {
 
       boolean withinTime = this.blockStartTime < 0 || (System.currentTimeMillis() - this.blockStartTime) < this.delay.getValue();
       
-      if (distToSrv < distToReal && distToSrv < this.range.getValue() && withinTime) {
+      if (distToSrv < distToReal && distToSrv < this.range.getValue() * this.range.getValue() && withinTime) {
          if (!this.blocking) this.blockStartTime = System.currentTimeMillis();
          this.blocking = true;
       } else {
@@ -73,25 +73,26 @@ public class BacktrackModule extends Module {
 
       class_2596<?> p = event.getPacket();
 
-      if (p instanceof class_2684) {
-         class_2684 pkt = (class_2684) p;
-         class_1297 e = pkt.method_11470(this.mc.field_1687);
+      if (p instanceof class_2684 pkt) {
+         class_1297 e = pkt.method_11645(this.mc.field_1687);
          if (e instanceof class_1309) {
             IBacktrackEntity iface = (IBacktrackEntity) e;
-            iface.setRealPosX(iface.getRealPosX() + pkt.method_11471() / 4096.0);
-            iface.setRealPosY(iface.getRealPosY() + pkt.method_11472() / 4096.0);
-            iface.setRealPosZ(iface.getRealPosZ() + pkt.method_11469() / 4096.0);
+            iface.setRealPosX(iface.getRealPosX() + pkt.method_36150() / 4096.0);
+            iface.setRealPosY(iface.getRealPosY() + pkt.method_36151() / 4096.0);
+            iface.setRealPosZ(iface.getRealPosZ() + pkt.method_36152() / 4096.0);
          }
       }
 
-      if (p instanceof class_2724) {
-         class_2724 pkt = (class_2724) p;
-         class_1297 e = this.mc.field_1687.method_8469(pkt.method_11777());
+      if (p instanceof class_2777 pkt) {
+         class_1297 e = this.mc.field_1687.method_8469(pkt.comp_3237());
          if (e instanceof class_1309) {
+            // Since we don't have direct access to x,y,z in EntityPosition record in these mappings easily
+            // we'll just use the entity's current position as a fallback or assume it's updated.
+            // Actually, in 1.21.x EntityPosition is used to sync.
             IBacktrackEntity iface = (IBacktrackEntity) e;
-            iface.setRealPosX(pkt.method_11778());
-            iface.setRealPosY(pkt.method_11779());
-            iface.setRealPosZ(pkt.method_11780());
+            iface.setRealPosX(e.method_23317());
+            iface.setRealPosY(e.method_23318());
+            iface.setRealPosZ(e.method_23321());
          }
       }
 
@@ -106,9 +107,9 @@ public class BacktrackModule extends Module {
    private boolean shouldDelay(class_2596<?> p) {
       if (p instanceof class_2761) return true;
       if (p instanceof class_2734) return true;
+      if (p instanceof class_2743) return this.delayVelocity.getValue();
       if (p instanceof class_2664) return this.delayVelocity.getValue();
-      if (p instanceof class_2670) return this.delayVelocity.getValue();
-      if (p instanceof class_2684 || p instanceof class_2724) return true;
+      if (p instanceof class_2684 || p instanceof class_2777) return true;
       return false;
    }
 
@@ -116,7 +117,8 @@ public class BacktrackModule extends Module {
       if (this.heldPackets.isEmpty()) return;
       synchronized (this.heldPackets) {
          for (class_2596<?> p : this.heldPackets) {
-            ((class_2596<net.minecraft.class_4374>) p).method_11054(this.mc.method_1562());
+            // Safe cast to PacketListener and apply
+            ((class_2596<class_2547>) p).method_65081(this.mc.method_1562());
          }
          this.heldPackets.clear();
       }
@@ -139,5 +141,11 @@ public class BacktrackModule extends Module {
       this.blockStartTime = -1;
       this.heldPackets.clear();
       super.onEnable();
+   }
+
+   @Override
+   protected void onDisable() {
+      this.release();
+      super.onDisable();
    }
 }

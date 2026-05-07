@@ -41,21 +41,21 @@ public class XrayModule extends Module {
     @Override
     protected void onEnable() {
         if (mc.field_1690 != null) {
-            originalGamma = mc.field_1690.method_42435().method_41753();
-            mc.field_1690.method_42435().method_41748(16.0);
+            originalGamma = (Double) mc.field_1690.method_42473().method_41753();
+            mc.field_1690.method_42473().method_41748(16.0);
         }
         if (mc.field_1769 != null) {
-            mc.field_1769.method_3273();
+            mc.field_1769.method_3279();
         }
     }
 
     @Override
     protected void onDisable() {
         if (mc.field_1690 != null) {
-            mc.field_1690.method_42435().method_41748(originalGamma);
+            mc.field_1690.method_42473().method_41748(originalGamma);
         }
         if (mc.field_1769 != null) {
-            mc.field_1769.method_3273();
+            mc.field_1769.method_3279();
         }
     }
 }

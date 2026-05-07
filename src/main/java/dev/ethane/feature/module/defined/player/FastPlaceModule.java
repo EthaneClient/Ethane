@@ -7,6 +7,7 @@ import dev.ethane.feature.module.ModuleCategory;
 import dev.ethane.feature.module.property.Property;
 import dev.ethane.feature.module.property.impl.NumberProperty;
 import net.minecraft.class_1747;
+import dev.ethane.mixin.accessor.MinecraftClientAccessor;
 
 public class FastPlaceModule extends Module {
    private final Property<Double> delay = new NumberProperty("Delay", 0.0, 0.0, 4.0, 1.0);
@@ -20,8 +21,8 @@ public class FastPlaceModule extends Module {
    private void onTick(PreGameTickEvent event) {
       if (this.mc.field_1724 != null) {
          if (this.mc.field_1724.method_31548().method_7391().method_7909() instanceof class_1747) { // getActiveItem().getItem()
-            if (this.mc.field_1752 > this.delay.getValue().intValue()) { // itemUseCooldown
-               this.mc.field_1752 = this.delay.getValue().intValue();
+            if (((MinecraftClientAccessor) this.mc).getItemUseCooldown() > this.delay.getValue().intValue()) { // itemUseCooldown
+               ((MinecraftClientAccessor) this.mc).setItemUseCooldown(this.delay.getValue().intValue());
             }
          }
       }

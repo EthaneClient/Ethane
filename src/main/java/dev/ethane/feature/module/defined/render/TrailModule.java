@@ -31,7 +31,7 @@ public class TrailModule extends Module {
     private void onTick(PreGameTickEvent event) {
         if (mc.field_1724 == null) return;
         
-        nodes.add(mc.field_1724.method_19538());
+        nodes.add(mc.field_1724.method_33571());
         while (nodes.size() > length.getValue()) {
             nodes.remove(0);
         }
@@ -39,11 +39,11 @@ public class TrailModule extends Module {
 
     @Subscribe
     private void onRender3D(Render3DEvent event) {
-        class_4587 matrices = event.getMatrixStack();
-        class_243 cameraPos = mc.field_1773.method_19418().method_19326();
+        class_4587 matrices = event.getPoseStack();
+        class_243 cameraPos = ((dev.ethane.mixin.accessor.CameraAccessor) mc.field_1773.method_19418()).getPos();
 
         if (mode.getValue() == Mode.CIRCLE) {
-            renderCircle(matrices, mc.field_1724.method_19538(), cameraPos);
+            renderCircle(matrices, mc.field_1724.method_33571(), cameraPos);
             return;
         }
 
