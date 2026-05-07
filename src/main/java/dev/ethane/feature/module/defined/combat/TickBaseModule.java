@@ -10,6 +10,7 @@ import dev.ethane.feature.module.property.impl.NumberProperty;
 import net.minecraft.class_1309;
 
 import java.util.Comparator;
+import java.util.stream.StreamSupport;
 
 public class TickBaseModule extends Module {
    private final Property<Double> targetRange = new NumberProperty("Target Range", 4.0, 1.0, 8.0, 0.1);
@@ -59,7 +60,7 @@ public class TickBaseModule extends Module {
    }
 
    private class_1309 findTarget() {
-      return this.mc.field_1687.method_18112().stream()
+      return StreamSupport.stream(this.mc.field_1687.method_18112().spliterator(), false)
          .filter(e -> e instanceof class_1309 && e != this.mc.field_1724)
          .map(e -> (class_1309) e)
          .filter(e -> !e.method_29504() && e.method_6032() > 0)

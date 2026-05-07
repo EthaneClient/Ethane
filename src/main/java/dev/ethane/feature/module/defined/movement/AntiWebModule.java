@@ -7,7 +7,6 @@ import dev.ethane.feature.module.Module;
 import dev.ethane.feature.module.ModuleCategory;
 import dev.ethane.feature.module.property.Property;
 import dev.ethane.feature.module.property.impl.mode.ModeProperty;
-import net.minecraft.class_3532;
 import net.minecraft.class_2560;
 
 public class AntiWebModule extends Module {
@@ -28,17 +27,19 @@ public class AntiWebModule extends Module {
    private void onTick(PreGameTickEvent event) {
       if (this.mc.field_1724 != null && this.mc.field_1687 != null) {
          if (isInWeb()) {
-            this.mc.field_1724.method_24828(false); // onGround = false
+            // Set onGround via field directly
+            this.mc.field_1724.field_5952 = false;
             
             switch (this.mode.getValue()) {
                case INTAVE:
                   if (!this.mc.field_1724.field_5992) { // verticalCollision
                      this.mc.field_1724.field_6241 = 0.8F; // flyingSpeed
-                  } else if (this.mc.field_1724.field_3913.field_1878 == 0.0F && this.mc.field_1690.field_1903.method_1434() && this.mc.field_1724.field_5992) {
+                  } else if (!this.mc.field_1724.field_3913.method_20622() && this.mc.field_1690.field_1903.method_1434() && this.mc.field_1724.field_5992) {
+                     // hasForwardMovement() check instead of field_1878 == 0
                      this.mc.field_1724.field_6241 = 0.74F;
                   } else {
                      this.mc.field_1724.field_6241 = 0.2F;
-                     this.mc.field_1724.method_24828(true);
+                     this.mc.field_1724.field_5952 = true;
                   }
                   break;
                case IGNORE:
@@ -57,7 +58,7 @@ public class AntiWebModule extends Module {
    private void onMoveInput(MoveInputEvent event) {
       if (this.mc.field_1724 != null && this.mode.getValue() == Mode.INTAVE) {
          if (this.mc.field_1724.field_5992) {
-            if (isInWeb() && this.mc.field_1724.field_3913.field_1878 == 0.0F && this.mc.field_1690.field_1903.method_1434()) {
+            if (isInWeb() && !this.mc.field_1724.field_3913.method_20622() && this.mc.field_1690.field_1903.method_1434()) {
                event.setForward(this.counter % 5 == 0 ? 0.0F : 1.0F);
                this.counter++;
             }
@@ -66,8 +67,8 @@ public class AntiWebModule extends Module {
                event.setForward(0.0F);
             }
             event.setSneak(true);
-            event.setForward(class_3532.method_15350(event.getForward(), -0.3F, 0.3F));
-            event.setSideways(class_3532.method_15350(event.getForward() == 0.0F ? event.getSideways() : 0.0F, -0.3F, 0.3F));
+            event.setForward(Math.max(-0.3F, Math.min(0.3F, event.getForward())));
+            event.setSideways(Math.max(-0.3F, Math.min(0.3F, event.getForward() == 0.0F ? event.getSideways() : 0.0F)));
          }
       }
    }

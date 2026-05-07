@@ -52,10 +52,11 @@ public class WTapModule extends Module {
     }
 
     private void silentWTap() {
-        this.mc.field_1724.field_3944.method_2883(
+        // Send STOP_SPRINTING then START_SPRINTING via network handler
+        this.mc.method_1562().method_48296().method_10743(
             new class_2848(this.mc.field_1724, class_2849.field_12984)
         );
-        this.mc.field_1724.field_3944.method_2883(
+        this.mc.method_1562().method_48296().method_10743(
             new class_2848(this.mc.field_1724, class_2849.field_12981)
         );
     }

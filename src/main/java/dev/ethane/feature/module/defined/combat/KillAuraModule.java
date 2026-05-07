@@ -16,7 +16,7 @@ import dev.ethane.utils.render.Render3DUtil;
 import net.minecraft.class_1268;
 import net.minecraft.class_1297;
 import net.minecraft.class_1309;
-import net.minecraft.class_1741;
+import net.minecraft.class_7923; // Registries
 import net.minecraft.class_241;
 import net.minecraft.class_243;
 import net.minecraft.class_3532;
@@ -81,7 +81,10 @@ public class KillAuraModule extends Module {
     private void onTick(PreGameTickEvent event) {
         if (mc.field_1724 == null || mc.field_1687 == null) return;
         if (noGUI.getValue() && mc.field_1755 != null) return;
-        if (swordOnly.getValue() && !(mc.field_1724.method_6047().method_7909() instanceof class_1741)) return;
+        if (swordOnly.getValue()) {
+            String itemId = class_7923.field_41178.method_10221(mc.field_1724.method_6047().method_7909()).toString();
+            if (!itemId.contains("sword")) return;
+        }
 
         this.target = findTarget();
 
@@ -115,8 +118,8 @@ public class KillAuraModule extends Module {
                 float currentYaw   = RotationHelper.getClientHandler().getYawOr(mc.field_1724.method_36454());
                 float currentPitch = RotationHelper.getClientHandler().getPitchOr(mc.field_1724.method_36455());
                 float speed        = smoothSpeed.getValue().floatValue();
-                yaw   = currentYaw   + class_3532.method_15350(class_3532.method_15386(targetYaw   - currentYaw),   -speed, speed);
-                pitch = currentPitch + class_3532.method_15350(targetPitch - currentPitch, -speed, speed);
+                yaw   = currentYaw   + (float) class_3532.method_15350(class_3532.method_15386(targetYaw   - currentYaw),   -speed, speed);
+                pitch = currentPitch + (float) class_3532.method_15350(targetPitch - currentPitch, -speed, speed);
             }
             case SNAP, SIMPLE -> {
                 yaw   = targetYaw;
@@ -132,7 +135,7 @@ public class KillAuraModule extends Module {
             }
         }
 
-        pitch = class_3532.method_15350(pitch, -90.0f, 90.0f);
+        pitch = (float) class_3532.method_15350(pitch, -90.0f, 90.0f);
 
         RotationHelper.getClientHandler().setRotation(new class_241(yaw, pitch));
 
@@ -175,7 +178,7 @@ public class KillAuraModule extends Module {
 
     private boolean isInFOV(class_1309 entity) {
         if (fov.getValue() >= 180.0) return true;
-        class_241 rotations = MathUtil.getRotations(mc.field_1724.method_33571(), entity.method_5829());
+        class_241 rotations = MathUtil.getRotations(mc.field_1724.method_33571(), entity.method_33571());
         float yawDiff = Math.abs(class_3532.method_15386(mc.field_1724.method_36454() - rotations.field_1343));
         return yawDiff <= fov.getValue();
     }

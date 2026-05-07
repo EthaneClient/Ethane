@@ -24,6 +24,7 @@ import net.minecraft.class_243;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.StreamSupport;
 
 public class BacktrackModule extends Module {
    private final Property<Double> range = new NumberProperty("Range", 6.0, 3.0, 10.0, 0.1);
@@ -52,7 +53,7 @@ public class BacktrackModule extends Module {
 
       IBacktrackEntity iface = (IBacktrackEntity) this.target;
       class_243 realPos = new class_243(iface.getRealPosX(), iface.getRealPosY(), iface.getRealPosZ());
-      class_243 srvPos = this.target.method_19538();
+      class_243 srvPos = this.target.method_33571();
 
       double distToReal = this.mc.field_1724.method_33571().method_1022(realPos);
       double distToSrv = this.mc.field_1724.method_33571().method_1022(srvPos);
@@ -100,7 +101,7 @@ public class BacktrackModule extends Module {
          synchronized (this.heldPackets) {
             this.heldPackets.add(p);
          }
-         event.setCancelled(true);
+         event.setCancelled();
       }
    }
 
@@ -127,7 +128,7 @@ public class BacktrackModule extends Module {
    }
 
    private class_1309 findTarget() {
-      return this.mc.field_1687.method_18112().stream()
+      return StreamSupport.stream(this.mc.field_1687.method_18112().spliterator(), false)
          .filter(e -> e instanceof class_1309 && e != this.mc.field_1724)
          .map(e -> (class_1309) e)
          .filter(e -> !e.method_29504() && e.method_6032() > 0)

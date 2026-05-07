@@ -46,7 +46,7 @@ public class FakeLagModule extends Module {
          synchronized (this.heldPackets) {
             this.heldPackets.add(event.getPacket());
          }
-         event.setCancelled(true);
+         event.setCancelled();
       }
    }
 

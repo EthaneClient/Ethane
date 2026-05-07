@@ -21,7 +21,7 @@ public class PacketCriticals extends ModuleMode<CriticalsModule> {
             this.mc.field_1724.method_36454(),
             this.mc.field_1724.method_36455(),
             false,
-            this.mc.field_1724.method_61225()
+            false
          )
       );
       this.mc.method_1562().method_48296().method_10743(
@@ -32,7 +32,7 @@ public class PacketCriticals extends ModuleMode<CriticalsModule> {
             this.mc.field_1724.method_36454(),
             this.mc.field_1724.method_36455(),
             false,
-            this.mc.field_1724.method_61225()
+            false
          )
       );
    }
